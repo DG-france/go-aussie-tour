@@ -1,0 +1,1 @@
+@include('partials.au.survey-hero', ['image' => $s['image'] ?? null, 'eyebrow' => $s['eyebrow'] ?? null, 'title' => $s['title'], 'accent' => $s['accent'] ?? null, 'text' => $s['text'] ?? null, 'trust' => $s['trust'] ?? [], 'quiz' => $s['quiz'] ?? true, 'h1' => $n === 0])

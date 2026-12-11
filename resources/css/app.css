@@ -1,0 +1,269 @@
+@import 'tailwindcss';
+
+/* Self-hosted Lato (text) and Playfair Display (headings), the source's fonts: latin subset, font-display: swap. */
+@font-face { font-family: 'Lato'; font-style: normal; font-display: swap; font-weight: 400; src: url('@fontsource/lato/files/lato-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Lato'; font-style: normal; font-display: swap; font-weight: 700; src: url('@fontsource/lato/files/lato-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Lato'; font-style: normal; font-display: swap; font-weight: 900; src: url('@fontsource/lato/files/lato-latin-900-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-display: swap; font-weight: 700; src: url('@fontsource/playfair-display/files/playfair-display-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Playfair Display'; font-style: italic; font-display: swap; font-weight: 700; src: url('@fontsource/playfair-display/files/playfair-display-latin-700-italic.woff2') format('woff2'); }
+
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/*
+ |----------------------------------------------------------------------
+ | DESIGN TOKENS: the ONLY place to change when re-skinning a brand.
+ | See docs/reference/DESIGN_SYSTEM.md
+ |----------------------------------------------------------------------
+ | Brand palette (copied from goaussietours.com): navy #003049, amber #EE9B00, yellow #FFCA3A, teal #0A9396 / #005F73,
+ | cream #FFF9F4 and pale blue #F3FAFF section backgrounds.
+ | Contrast notes (WCAG AA): the amber buttons carry NAVY text (white on amber fails). brand-red keeps the platform's
+ | token name for "accent that works as text on white": a dark amber. brand-teal is for decoration and large text only.
+ */
+@theme {
+    --font-sans: 'Lato', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+
+    --color-brand-sky: #e3f3f4;
+    --color-brand-gold: #ffca3a;
+    --color-brand-red: #8f5600;
+    --color-brand-navy: #003049;
+    --color-brand-orange: #ee9b00;
+    --color-brand-teal: #0a9396;
+
+    /* Derived tones */
+    --color-brand-sky-light: #f3faff;
+    --color-brand-mist: #fff9f4;    /* cream section background */
+    --color-brand-navy-dark: #002236;
+    --color-brand-navy-soft: #183448;
+    --color-brand-blue: #005f73;
+    --color-brand-red-dark: #6f4300;
+    --color-brand-gold-dark: #e7ac22;
+    --color-ink: #183448;
+    --color-ink-soft: #46596a;
+
+    --breakpoint-xs: 30rem;
+
+    --radius-card: .5rem;
+    --shadow-card: 0 12px 32px -20px rgb(0 48 73 / 0.35);
+
+    --animate-fade-up: fade-up 0.4s ease-out both;
+    @keyframes fade-up {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: none; }
+    }
+}
+
+@layer base {
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+        font-family: var(--font-sans);
+        color: var(--color-ink);
+        background: #fff;
+        line-height: 1.6;
+        overflow-x: hidden;
+    }
+    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.15; letter-spacing: -0.005em; font-weight: 700;
+        /* even line lengths: never one word alone on the last line (e.g. "Chauffeur Driven / Tours Packages") */
+        text-wrap: balance; }
+    p { text-wrap: pretty; }
+    h1 { font-size: 2.25rem; }
+    @media (min-width: 40rem) { h1 { font-size: 3rem; } }
+    h2 { font-size: 2rem; } h3 { font-size: 1.375rem; }
+    @media (min-width: 40rem) { h2 { font-size: 2.75rem; } }
+    :focus-visible { outline: 3px solid var(--color-brand-orange); outline-offset: 2px; border-radius: 4px; }
+    img { height: auto; }
+    /* Tailwind v4 no longer shows the hand cursor on buttons */
+    button:not(:disabled), [role='button']:not(:disabled), summary { cursor: pointer; }
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+}
+
+@layer components {
+    .container-x { width: 100%; max-width: 1390px; margin-inline: auto; padding-inline: 1rem; }
+    @media (min-width: 40rem) { .container-x { padding-inline: 1.5rem; } }
+
+    .prose-ggt { max-width: 65ch; }
+    .prose-ggt > * + * { margin-top: 1rem; }
+    .prose-ggt h2 { font-size: 1.5rem; margin-top: 2rem; }
+    .prose-ggt h3 { font-size: 1.2rem; margin-top: 1.5rem; }
+    .prose-ggt ul { list-style: disc; padding-left: 1.25rem; }
+    .prose-ggt ol { list-style: decimal; padding-left: 1.25rem; }
+    .prose-ggt a { color: var(--color-brand-red-dark); text-decoration: underline; }
+    /* Endless photo strip (partials/au/marquee): the track holds two copies of the set and slides by one set */
+    .au-marquee { overflow: hidden;
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+        mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); }
+    .au-marquee-track { display: flex; width: max-content; animation: au-marquee var(--marquee-duration, 45s) linear infinite; }
+    .au-marquee:hover .au-marquee-track, .au-marquee:focus-within .au-marquee-track { animation-play-state: paused; }
+    @keyframes au-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) {
+        .au-marquee { overflow-x: auto; }
+        .au-marquee-track { animation: none !important; }
+        .au-marquee-track > [aria-hidden="true"] { display: none; }
+    }
+
+    .au-prose { color: var(--color-ink); font-size: 1rem; line-height: 1.7; }
+    .au-prose > * + * { margin-top: 1rem; }
+    .au-prose h2 { font-size: 1.6rem; line-height: 1.2; font-weight: 800; margin-top: 2.25rem; color: var(--color-ink); }
+    .au-prose h3 { font-size: 1.2rem; line-height: 1.3; font-weight: 700; margin-top: 1.75rem; color: var(--color-brand-blue); }
+    /* About page: the closing line of the intro is blue, the "Discover ..." line is the large heading (as on the source) */
+    .au-prose.au-about h2 { font-size: 1.2rem; line-height: 1.5; font-weight: 700; margin-top: 1.75rem; color: var(--color-brand-blue); }
+    .au-prose.au-about h3 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.15; font-weight: 800; margin-top: 1.25rem; text-transform: uppercase; color: var(--color-ink); }
+    .au-prose h4 { font-size: 1.05rem; font-weight: 700; margin-top: 1.5rem; }
+    .au-prose ul { list-style: disc; padding-left: 1.25rem; } .au-prose ol { list-style: decimal; padding-left: 1.25rem; }
+    .au-prose li + li { margin-top: .35rem; }
+    .au-prose a { color: var(--color-brand-blue); text-decoration: underline; text-underline-offset: 2px; }
+    .au-prose strong { font-weight: 700; }
+    .au-prose figure img, .au-prose > img { border-radius: .75rem; width: 100%; max-width: 40rem; height: auto; }
+    .au-prose blockquote { border-left: 3px solid var(--color-brand-red); padding-left: 1rem; font-style: italic; }
+
+    /* Buttons: ONE system for every call to action. Shape, type, size and hover are shared;
+       only the colour variant changes. .btn-pill (= btn btn-primary) and .btn-box (= small btn) are kept as aliases
+       for the views copied from goaussietours.com. Hover: darker fill + 2px lift + soft shadow (no lift with reduced motion). */
+    .btn, .btn-pill, .btn-box {
+        display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+        min-height: 2.75rem; padding: .85rem 1.9rem; border: 2px solid transparent; border-radius: .25rem;
+        font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; line-height: 1.2; text-align: center;
+        cursor: pointer; transition: background-color .2s, color .2s, border-color .2s, box-shadow .2s, transform .2s;
+    }
+    :is(.btn, .btn-pill, .btn-box):hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 24px -12px rgb(0 48 73 / .55); }
+    :is(.btn, .btn-pill, .btn-box):active:not(:disabled) { transform: none; box-shadow: none; }
+    :is(.btn, .btn-pill, .btn-box):disabled { opacity: .6; cursor: not-allowed; }
+    @media (prefers-reduced-motion: reduce) { :is(.btn, .btn-pill, .btn-box):hover { transform: none; } }
+
+    .btn-primary, .btn-pill, .btn-box.red { background: var(--color-brand-orange); color: var(--color-brand-navy); } /* amber CTA, as on goaussietours.com */
+    :is(.btn-primary, .btn-pill, .btn-box.red):hover { background: var(--color-brand-gold); color: var(--color-brand-navy); }
+    .btn-gold { background: var(--color-brand-gold); color: var(--color-brand-navy); }
+    .btn-gold:hover { background: var(--color-brand-gold-dark); color: var(--color-brand-navy); }
+    .btn-white { background: #fff; color: var(--color-brand-navy); }
+    .btn-white:hover { background: var(--color-brand-sky); color: var(--color-brand-navy); }
+    .btn-outline { border-color: var(--color-brand-navy); color: var(--color-brand-navy); background: transparent; }
+    .btn-outline:hover { background: var(--color-brand-navy); color: #fff; }
+    .btn-outline-blue { border-color: var(--color-brand-blue); color: var(--color-brand-blue); background: transparent; }
+    .btn-outline-blue:hover { background: var(--color-brand-blue); color: #fff; }
+    .btn-outline-light, .btn-box.ghost { border-color: rgb(255 255 255 / .85); color: #fff; background: transparent; }
+    :is(.btn-outline-light, .btn-box.ghost):hover { background: #fff; color: var(--color-brand-navy); }
+
+    .btn-sm, .btn-box { min-height: 2.25rem; padding: .55rem 1.15rem; font-size: .68rem; }
+    .btn-lg { min-height: 3.25rem; padding: 1rem 2.75rem; font-size: .85rem; }
+
+    .field-label { display: block; font-weight: 700; font-size: .875rem; margin-bottom: .25rem; }
+    .field-input {
+        width: 100%; border: 2px solid #c9d3d9; border-radius: .5rem; background: #fff; color: var(--color-ink);
+        padding: .6rem .75rem; min-height: 2.75rem; font-size: 1rem; /* 16px stops iOS zoom */
+    }
+    .field-input:focus { border-color: var(--color-brand-blue); outline: none; box-shadow: 0 0 0 3px rgb(10 147 150 / .35); }
+    .field-input[aria-invalid='true'] { border-color: var(--color-brand-red); }
+    .field-error { color: var(--color-brand-red-dark); font-size: .875rem; font-weight: 700; margin-top: .25rem; }
+
+    .card { background: #fff; border-radius: var(--radius-card); box-shadow: 0 1px 2px rgb(0 48 73 / .06), 0 12px 32px -20px rgb(0 48 73 / .35); overflow: hidden; }
+    .card img { transition: transform 1s ease; }
+    .card:hover img { transform: scale(1.04); }
+
+    /* Editorial eyebrow: small caps label with a leading rule */
+    .eyebrow { display: inline-flex; align-items: center; gap: .75rem; font-weight: 700; font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; }
+    .eyebrow::before { content: ''; width: 1.75rem; height: 1px; background: currentColor; }
+    .eyebrow.centered::after { content: ''; width: 1.75rem; height: 1px; background: currentColor; }
+
+    /* Accent rule under section headings: Atlantic blue + red CTA colour */
+    .flag-rule { display: block; width: 3.5rem; height: 3px; margin-top: 1.25rem; background: linear-gradient(to right, var(--color-brand-blue) 0 64%, var(--color-brand-red) 64%); }
+    .flag-rule.centered { margin-inline: auto; }
+
+    /* Large step numerals (01, 02, 03) */
+    .step-num { font-family: var(--font-display); font-weight: 500; font-size: 3.5rem; line-height: 1; color: var(--color-brand-red); }
+    [x-cloak] { display: none !important; }
+}
+
+/* Scrolling destination ticker (pauses on hover, static for reduced motion) */
+@layer components {
+    .marquee { overflow: hidden; }
+    .marquee-track { display: flex; width: max-content; animation: marquee 60s linear infinite; will-change: transform; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; } .marquee-track [aria-hidden='true'] { display: none; } }
+}
+
+/* Hand-drawn highlight underline that draws itself in */
+.hl-underline path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: hl-draw 1.1s .5s ease-out forwards; }
+@keyframes hl-draw { to { stroke-dashoffset: 0; } }
+
+/* "Why book" collage: gentle floating second photo */
+@keyframes why-float { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-12px) rotate(1deg); } }
+.why-float { animation: why-float 7s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .why-float { animation: none; } }
+
+/* Alps banner: slow cinematic zoom */
+@keyframes banner-zoom { from { transform: scale(1); } to { transform: scale(1.12); } }
+.banner-zoom { animation: banner-zoom 28s ease-in-out infinite alternate; transform-origin: 60% 55%; }
+@media (prefers-reduced-motion: reduce) { .banner-zoom { animation: none; } }
+
+/* Scroll reveal (see initReveal in app.js): hidden state, then the section gets .rv-in when it scrolls into view */
+@media (prefers-reduced-motion: no-preference) {
+    [data-reveal] { overflow-x: clip; }
+    .rv { opacity: 0; transition: opacity .85s cubic-bezier(.22, .7, .2, 1) var(--rv-d, 0ms), transform .85s cubic-bezier(.22, .7, .2, 1) var(--rv-d, 0ms), filter .85s ease var(--rv-d, 0ms); will-change: opacity, transform; }
+    .rv-up { transform: translateY(2.5rem); }
+    .rv-rise { transform: translateY(4rem) scale(.96); }
+    .rv-left { transform: translateX(-2.5rem); }
+    .rv-right { transform: translateX(2.5rem); }
+    .rv-zoom { transform: scale(.92); }
+    .rv-blur { transform: translateY(1.5rem); filter: blur(10px); }
+    .rv-pop { transform: scale(.6) rotate(-8deg); transition-timing-function: cubic-bezier(.34, 1.56, .64, 1); }
+    .rv-in .rv { opacity: 1; transform: none; filter: none; }
+}
+
+/* Home page sections (not the hero): 90px top/bottom, 60px left/right from tablet width up (unlayered so it wins over py-* utilities) */
+@media (min-width: 40rem) { .home-sec, .home-secs > section { padding: 90px 60px; } }
+@media (min-width: 40rem) { .home-sec.home-sec-flush { padding-inline: 0; } }
+
+/*
+ |----------------------------------------------------------------------
+ | goaussietours.com look: small "✦" eyebrow, serif headings with an italic accent line,
+ | amber square-cornered buttons.
+ |----------------------------------------------------------------------
+ */
+@layer components {
+    .au-eyebrow { display: inline-flex; align-items: center; gap: .5rem; font-size: .72rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: var(--color-brand-blue); }
+    .au-eyebrow::before { content: '✦'; }
+    .au-eyebrow > .dot { display: none; }
+    .au-eyebrow.on-dark { color: var(--color-brand-gold); }
+    .au-h2 { font-family: var(--font-display); font-size: 2rem; line-height: 1.18; font-weight: 700; color: var(--color-brand-navy); }
+    @media (min-width: 64rem) { .au-h2 { font-size: 2.75rem; } }
+    .au-accent { display: block; font-style: italic; color: var(--color-brand-blue); }
+    .au-accent.on-dark, .on-dark .au-accent { color: var(--color-brand-gold); }
+    .au-accent.plain { color: inherit; }
+}
+
+/* unlayered on purpose: it must beat text / hover utilities */
+.site-footer a:hover { color: var(--color-brand-gold); }
+
+/* Package carousels: cards in a snap row; app.js adds arrows and dots (data-carousel) */
+/* relative: keeps the cards' absolutely positioned sr-only labels inside the row, or they widen the page on phones */
+.au-row { position: relative; display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-block: .5rem; }
+.au-row::-webkit-scrollbar { display: none; }
+.au-row > * { flex: 0 0 min(18.5rem, 85%); scroll-snap-align: start; }
+
+/* Centre a text block on phones/tablets and keep it left-aligned on desktop (two-column) layouts.
+   .mobile-center: below lg (1024px); .mobile-center-md: below md (768px), for blocks that sit beside a button from md. */
+@media (max-width: 63.98rem) {
+    .mobile-center { text-align: center; margin-inline: auto; }
+    .mobile-center.flex, .mobile-center .flex:not(.btn, .btn-pill) { justify-content: center; }
+    .mobile-center .au-eyebrow { justify-content: center; }
+    .mobile-center .au-accent { text-align: center; }
+    .mobile-center > p, .mobile-center > div > p { margin-inline: auto; }
+}
+@media (max-width: 47.98rem) {
+    .mobile-center-md { text-align: center; margin-inline: auto; }
+    .mobile-center-md .flex, .mobile-center-md .au-eyebrow { justify-content: center; }
+    .mobile-center-md > p { margin-inline: auto; }
+}
+/* Eyebrows are always one line. Phones: smaller, tighter tracking, shorter rule; app.js (fitEyebrows) shrinks any that still overflow. */
+.au-eyebrow { white-space: nowrap; max-width: 100%; }
+@media (max-width: 39.98rem) {
+    .au-eyebrow { font-size: .62rem; letter-spacing: .08em; gap: .4rem; }
+}
+
+input[type="date"] { cursor: pointer; }

@@ -1,0 +1,38 @@
+[
+ {
+  "name": "Micheal Devaney",
+  "role": "Travel Consultant",
+  "bio": "Hi, I’m Micheal, your Travel Consultant at GoAussieTours. I’m passionate about crafting journeys that blend excitement and relaxation. Whether you’re after a thrilling adventure in Cairns or a peaceful retreat in Byron Bay, I’ll make it happen.",
+  "photo": "src:2026/08/Michael-2.webp"
+ },
+ {
+  "name": "Shaun Liszek",
+  "role": "Travel Consultant",
+  "bio": "I’m Shaun, and I’m all about creating the perfect balance between adventure and culture. From discovering the wild beauty of Tasmania’s wilderness to soaking in the rich Indigenous heritage in Kakadu, I’ll design a journey that speaks to your spirit of exploration.",
+  "photo": "src:2026/08/Shaun.webp"
+ },
+ {
+  "name": "Roman Shepley",
+  "role": "Travel Consultant",
+  "bio": "Hey, I’m Roman, your go-to guide at GoAussieTours. If you’re seeking something off the beaten path, I’m here for you. Whether it’s exploring the hidden gems of Western Australia’s coastline or hiking through the rugged Blue Mountains, I’ll make sure your trip is truly unique.",
+  "photo": "src:2026/08/Roman.webp"
+ },
+ {
+  "name": "Mike Connolly",
+  "role": "Travel Consultant",
+  "bio": "Hey, I’m Mike. I’ve got a knack for designing laid-back yet exciting trips. If you’re looking to cruise through the breathtaking Whitsundays or enjoy a scenic coach tour along the spectacular Great Ocean Road, I’ll create an easy-going itinerary that’s tailored to your needs.",
+  "photo": "src:2026/08/Mike.webp"
+ },
+ {
+  "name": "Brian Reidy",
+  "role": "Travel Consultant",
+  "bio": "I’m Brian, your go-to Travel Consultant at GoAussieTours. I’m a big fan of the scenic routes and incredible views Australia offers. If you’re looking to experience jaw-dropping landscapes or adventure-packed days, I’m here to make it all come true.",
+  "photo": "src:2026/08/Brian.webp"
+ },
+ {
+  "name": "Adam Smith",
+  "role": "Travel Consultant",
+  "bio": "I’m Adam, and I’m here to help you take your Australian dreams off the page and into reality. Whether you’re up for hiking the majestic trails of the Grampians or soaking up the sun-drenched coastal culture in Sydney, I’ll create a trip that brings your vision to life.",
+  "photo": "src:2026/08/Adam.webp"
+ }
+]
