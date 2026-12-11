@@ -1,15 +1,6 @@
-> **Go Aussie Tours is not deployed yet.** The host names below belong to the platform it was copied from; replace them when this site gets hosting.
+# Deployment: Hostinger shared hosting
 
-# Deployment: Hostinger shared / Business web hosting (hPanel)
-
-> Not yet performed: nothing here has been run against a real Hostinger account. Hostinger options vary by plan, so check each step against your hPanel. Hosting for this site is not set up yet. Note: goaussietours.com currently serves the existing WordPress site, so decide where this Laravel site goes (new hosting, a subdomain or a replacement of the WordPress site) before the first deploy.
-
-## Go Aussie Tours on Hostinger (quick path)
-Server: same Hostinger account as Go Germany Tours, temporary domain `molten-steelblue-moose-27.hostingersite.com`, app in `~/domains/<domain>/app`, `public_html` symlinked to `app/public` (the Hostinger default folder is kept as `public_html.hostinger-default-<date>`). Details (no passwords) in the git-ignored `.deploy.env`.
-- **First install, once:** `GAT_SSH_PASSWORD=... GAT_DB_PASSWORD=... bash scripts/first-deploy.sh` (clones from GitHub, writes the production `.env` on the server only, composer install, key, migrate, seed incl. the 37 photos, storage link, public_html symlink, uploads `public/build`, caches; prints a generated admin login once). Production starts with `QUEUE_CONNECTION=sync`, `MAIL_MAILER=log` and Google test reCAPTCHA keys: set real ones before ads.
-- **Every change after that:** `bash scripts/deploy.sh "message"`. It logs in with the SSH key `~/.ssh/hostinger_ed25519` (one key for the whole Hostinger account, public half added in hPanel > Advanced > SSH Access > SSH keys); set `GAT_SSH_KEY` for another key file, or `GAT_SSH_PASSWORD=...` to use a password instead.
-- **Content copied from goaussietours.com** (46 packages, landing pages, inner pages, 94 posts, team, testimonials, FAQs): `deploy.sh` starts `php artisan source:import` in the background after every deploy (log: `storage/logs/source-import.log`). It only creates what is missing (admin edits survive) and holds a lock so runs never overlap. The first run on a new server downloads ~900 photos from goaussietours.com/wp-content/uploads and encodes them, so it takes a while; the pages fill in as it goes. Re-copy a part on purpose with `php artisan source:import --only=landings --refresh` (parts: packages, landings, pages, faqs, team, testimonials, posts).
-- When the real domain is ready, change `APP_URL` in the server `.env` and `GAT_URL` in `.deploy.env`.
+Current hosting, repository and deploy command: see **Git and deploying** in `CLAUDE.md`. The general steps below are the platform's reference guide.
 
 ## Before you start
 
@@ -91,13 +82,3 @@ Use the PHP binary path hPanel shows for your PHP version. Enquiry emails and GH
 - Backups: hPanel backups plus a regular MySQL dump.
 - GHL: add the token/location to `.env`, `php artisan config:cache`, `php artisan ghl:setup`, `php artisan ghl:test`.
 
-## Current Hostinger deployment (shared hosting, SSH port 65002)
-- Site: `mediumturquoise-mosquito-631405.hostingersite.com`. App in `~/domains/<site>/app` (git clone of GitHub `main`); `public_html` is a **symlink to `app/public`**. Old folder backup: `~/domains/_old_public_html_mediumturquoise_backup`.
-- DB host on the server is `127.0.0.1` (the `srv*.hstgr.io` host rejects non-whitelisted IPs). `.env` exists only on the server.
-- `deploy.sh` restarts the LiteSpeed PHP workers (`pkill -f '[l]sphp'`) after caching: otherwise they keep serving stale OPcache code and every route except `/` can 404 (happened 2026-11-30). The `[l]` matters: a plain `pkill -f lsphp` also matched the deploy's own remote shell and killed it before the background `source:import` started (2026-11-30 to 2026-12-02 no import ran on deploy; FAQs, team, testimonials and posts were then imported by hand). The import is started with `setsid nohup` so it survives the SSH session.
-- The server CLI default is PHP 8.2 but the lockfile needs 8.4: use `/opt/alt/php84/usr/bin/php`. The web PHP version is forced by `AddHandler application/x-httpd-alt-php84___lsphp .php` at the top of `public/.htaccess` on the server (marked `skip-worktree`; not committed).
-- No Node on the server: run `npm run build` locally and upload `public/build` (gitignored).
-- Packages use soft deletes (Trash tab + bulk actions in admin, `PackageController::bulk`). Optional `rating` (0-5, REAL only; sample packages show a "sample rating" label) + `review_count`; `price_from` (current price) and optional `price_was` (the crossed-out "From $X pp" price above it, only when higher; admin labels: "From price" = price_was, "Current price" = price_from).
-- Blog posts: featured `image` (cards, home, top of post); `BlogImagesSeeder` fills empty images + a 3rd sample post (safe to re-run).
-- Testimonials have `name`, `location`, `source` (shown on the card) and optional `destination_id` / `tour_type_id` / `travel_style_id` (which page they are about; none = general); the three seeded ones are dummy, general and badged PLACEHOLDER.
-- Update: `bash scripts/deploy.sh "message"` (SSH key login) (builds, commits, pushes, uploads build, pulls, migrates; server details in git-ignored `.deploy.env`).

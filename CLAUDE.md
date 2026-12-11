@@ -50,8 +50,9 @@ Google Ads landing-page site for one GoTour brand: **Go Aussie Tours** (Australi
 12. Rich text goes through `Html::clean()` on save (allow-list); output is `{!! !!}` only for that sanitised content. `img`/`figure` are allowed only for site-hosted images (`src` starting `/storage/`).
 
 ## Git and deploying
-GitHub: https://github.com/DG-Go-Tours-Websites/go-aussie-tours (remote `origin`). **After every change: run the tests, commit and push.** Never commit `.env`, `.deploy.env` or any password or key.
-Not deployed yet: no domain or hosting. When there is: put the host details in a git-ignored `.deploy.env` and use `bash scripts/deploy.sh "message"` (docs/reference/DEPLOYMENT.md still describes the Scottish site's hosting; update it then).
+GitHub: https://github.com/DG-france/go-aussie-tour (**public**; remote `origin`). **After every change: run the tests, commit, push and deploy.** Never commit `.env`, `.deploy.env` or any password or key.
+Live (temporary domain): https://amiable-wheat-grasshopper-45.hostingersite.com/ on Hostinger, app in `~/domains/<domain>/app`, `public_html` symlinked to `app/public`. Host details are in the git-ignored `.deploy.env`; DB host on the server is `127.0.0.1`.
+Deploy: `GAT_SSH_PASSWORD=... bash scripts/deploy.sh "message"` (or the SSH key `~/.ssh/hostinger_ed25519` if one is added in hPanel). It also runs `source:import` in the background (idempotent). The one-time install `scripts/first-deploy.sh` has been run. The live site is separate from the WordPress site at goaussietours.com: do not touch that one.
 
 ## Conventions
 - GHL leads are categorised by tour type (`GhlPayloadBuilder::tourType`: package, survey `travel_style`, tour card pre-fill, page URL): sent as the tag `tour type: <name>` and the custom field `Tour Type` (create it with Admin > GoHighLevel > Create missing custom fields). Blank when unclear.
