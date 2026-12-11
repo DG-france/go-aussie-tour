@@ -5,7 +5,7 @@ return [
     'title' => 'Group Tours',
     'seo_title' => 'Group Tours | Go Aussie Tours',
     'meta_description' => 'From family getaways and reunions to corporate retreats and special celebrations, we build seamless Australian group tours around your plans,…',
-    'hero_image' => null,
+    'hero_image' => 'src:2026/08/Untitled-design-1.webp',
     'sections' => [
         [
             'type' => 'hero',
@@ -13,6 +13,7 @@ return [
             'title' => 'Australia Adventures, Made for Groups',
             'text' => 'Complete the Survey Below for Exclusive Access to Our Top Package Deals',
             'trust' => ['Your Data Stays Private', 'Free. No Obligation', 'No hidden fees'],
+            'image' => 'src:2026/08/Untitled-design-1.webp',
         ],
         [
             'type' => 'perks',

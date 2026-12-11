@@ -161,7 +161,7 @@ def package(p, order):
     title = html.unescape(p['title']['rendered'])
     h1 = next((i for i, x in enumerate(t) if x[0] == 'h1'), 0)
     t = t[h1:]
-    summary = next((x[1] for x in t[1:4] if x[0] in ('h3', 'h2', 'p')), '')
+    summary = next((x[1] for x in t[1:3] if x[0] in ('h3', 'h2') and x[1].lower() != 'duration'), '')
     price_at = after(t, 'Price')
     price = re.sub(r'[^\d]', '', t[price_at][1]) if price_at else ''
     dur_at = after(t, 'Duration')
@@ -226,7 +226,9 @@ def package(p, order):
                         paras.append(text2)
                 head = m.group(2).strip() or (paras.pop(0) if paras else 'Day ' + m.group(1))
                 days.append({'n': int(m.group(1)), 'title': head, 'paras': paras, 'images': []})
-    nights = int(dur.group(2)) if dur else max(0, len(days) - 1)
+    # two pages give no usable Duration: their inclusions ("6 nights' accommodation") then say how long the tour is
+    stated = next((int(m.group(1)) for x in includes if (m := re.match(r'(\d+)\s+nights', x, re.I))), 0)
+    nights = int(dur.group(2)) if dur else stated or sum(o['nights'] for o in overnights) or max(0, len(days) - 1)
 
     cover = ref(meta(s, 'og:image')) or card_image(title) or next((d['images'][0] for d in days if d['images']), None)
     types = [c[10:] for c in p['class_list'] if c.startswith('tour-type-')]

@@ -7,6 +7,7 @@
 - **Terms and Conditions** open with "Welcome to **Go New Zealand Tours**" (copied as published).
 - **Heading "Why Choose Go Australia Tours?"** was written as "Go Aussie Tours".
 - **Nights do not match the day plan** on: New Zealand & Kangaroo Island Coastal Discovery; Southern Treasures: New Zealand & Victoria; New Zealand North Island & Victoria Coastal Explorer; Southern Splendour: New Zealand & Victoria; Discover Tasmania & Flinders Island. Fix in Admin > Packages.
+- **Classic North Island Explorer 1 and 2:** the source shows "10" under Duration, has no subtitle and lists only 2 days of the day plan. The 6 nights come from their "Package Includes" list. Confirm the length and add the missing days.
 - **Two very low prices:** $459 (Tropical North Queensland Coastal & Rainforest Journey) and $395 (Great Ocean Road to Barossa Valley).
 - **Currency** is not stated on the source; prices are stored as USD.
 - **Two tours with the same name:** "Best of the Northern Territory" (one Chauffeur Driven, one Coach Tours).

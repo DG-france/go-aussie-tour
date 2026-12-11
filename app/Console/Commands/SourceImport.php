@@ -177,7 +177,7 @@ class SourceImport extends Command
                 'inclusions' => $p['includes'], 'exclusions' => [],
                 'is_published' => true, 'is_sample' => false, 'is_featured' => $p['sort'] < 6, 'sort' => 100 + $p['sort'],
                 'seo_title' => $p['title'].' | Go Aussie Tours',
-                'meta_description' => Str::limit($p['summary'] ?: $p['title'], 152), 'source_url' => $p['url'],
+                'meta_description' => Str::limit($p['summary'] ?: $p['title'].': a '.($p['nights'] + 1).'-day tour. See the day plan and request a free quote.', 152), 'source_url' => $p['url'],
             ])->save();
             $existing?->trashed() && $existing->restore();
 

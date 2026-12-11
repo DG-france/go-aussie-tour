@@ -8936,10 +8936,10 @@
   "tour_type": "coach-tours",
   "destination": "new-zealand",
   "sort": 49,
-  "summary": "Duration",
+  "summary": "",
   "description": [],
   "price_from": 2300,
-  "nights": 1,
+  "nights": 6,
   "cover": null,
   "itinerary": [
    {
@@ -8992,10 +8992,10 @@
   "tour_type": "chauffeur-driven",
   "destination": "new-zealand",
   "sort": 50,
-  "summary": "Duration",
+  "summary": "",
   "description": [],
   "price_from": 2300,
-  "nights": 1,
+  "nights": 6,
   "cover": null,
   "itinerary": [
    {

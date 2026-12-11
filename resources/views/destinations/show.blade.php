@@ -37,7 +37,7 @@
             <div class="max-w-2xl">
                 <h2 id="dest-pkgs">Trips that visit <em class="font-medium italic text-brand-red">{{ $destination->name }}</em></h2>
                 <span class="flag-rule" aria-hidden="true"></span>
-                <p class="mt-5 text-base text-ink-soft sm:text-lg">Sample trips to start from. Every one can be changed to fit your dates, pace and budget.</p>
+                <p class="mt-5 text-base text-ink-soft sm:text-lg">Trips to start from. Every one can be changed to fit your dates, pace and budget.</p>
             </div>
             <x-button :href="route('packages.index', ['destination' => $destination->slug])" variant="outline" size="sm">Filter all packages <x-icon name="arrow-right" class="h-4 w-4"/></x-button>
         </div>
