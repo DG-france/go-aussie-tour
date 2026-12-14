@@ -224,10 +224,13 @@ Alpine.data('heroQuiz', (steps) => ({
  | breakpoint where the row stops being a carousel; data-carousel-light
  | for dark backgrounds.
  * ------------------------------------------------------------------ */
+const isDeck = (track) => track.hasAttribute('data-deck') && window.matchMedia('(min-width: 1024px)').matches;
+
 function initCarousels() {
     document.querySelectorAll('[data-carousel]').forEach((track) => {
         const items = [...track.children];
         if (items.length < 2) return;
+        if (isDeck(track)) return;   // initDecks() drives these from lg up
         const bp = track.dataset.carousel || 'md';
         const light = track.hasAttribute('data-carousel-light');
         const hide = bp === 'all' ? '' : bp === 'sm' ? 'sm:hidden' : 'md:hidden';
@@ -277,6 +280,7 @@ document.addEventListener('DOMContentLoaded', initCarousels);
 function initAutoplay() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     document.querySelectorAll('[data-autoplay]').forEach((track) => {
+        if (isDeck(track)) return;
         let busy = false, visible = false;
         const hold = (v) => () => { busy = v; };
         const zone = track.parentElement;
@@ -292,6 +296,51 @@ function initAutoplay() {
     });
 }
 document.addEventListener('DOMContentLoaded', initAutoplay);
+
+/**
+ * Endless card rows of the home page (desktop). data-deck="start" begins at the first card with the next one peeking at
+ * the right; "end" is its mirror: cards finish at the right and the previous one peeks at the left. Cards are moved from
+ * one end of the row to the other, so there is always one more in either direction.
+ */
+function initDecks() {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('[data-deck]').forEach((track) => {
+        if (!isDeck(track) || track.children.length < 4) return;
+        const row = track.closest('section');
+        const dots = [...row.querySelectorAll('[data-deck-dots] > span')];
+        [...track.children].forEach((card, i) => { card.dataset.i = i; });
+        const step = () => track.children[1].offsetLeft - track.children[0].offsetLeft;
+        const max = () => track.scrollWidth - track.clientWidth;
+        if (track.dataset.deck === 'end') track.scrollLeft = max();
+
+        const paint = () => {
+            const left = track.getBoundingClientRect().left - 4;
+            const first = [...track.children].find((c) => c.getBoundingClientRect().left >= left);
+            dots.forEach((d, i) => d.classList.toggle('!bg-brand-orange', i === Number(first?.dataset.i)));
+        };
+        let moving = false, held = false, visible = false;
+        const go = (dir) => {
+            if (moving) return;
+            moving = true;
+            const s = step();
+            if (dir > 0 && track.scrollLeft + s > max() + 2) { track.append(track.firstElementChild); track.scrollLeft -= s; }
+            if (dir < 0 && track.scrollLeft - s < -2) { track.prepend(track.lastElementChild); track.scrollLeft += s; }
+            track.scrollBy({ left: dir * s, behavior: still ? 'auto' : 'smooth' });
+            setTimeout(() => { moving = false; paint(); }, 600);
+        };
+        row.querySelectorAll('[data-deck-step]').forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.deckStep))));
+        track.addEventListener('scroll', () => requestAnimationFrame(paint), { passive: true });
+        paint();
+
+        if (still) return;
+        const zone = track.parentElement.parentElement;
+        ['pointerenter', 'focusin'].forEach((e) => zone.addEventListener(e, () => { held = true; }));
+        ['pointerleave', 'focusout'].forEach((e) => zone.addEventListener(e, () => { held = false; }));
+        new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { threshold: 0.2 }).observe(track);
+        setInterval(() => { if (visible && !held && !document.hidden) go(1); }, 5000);
+    });
+}
+document.addEventListener('DOMContentLoaded', initDecks);
 
 /** Mouse drag-to-scroll for [data-drag-scroll] rows (touch already scrolls natively). */
 function initDragScroll() {

@@ -261,6 +261,18 @@
 .au-ticker .marquee-track { animation-duration: 40s; }
 .au-reviews > * { flex-basis: min(24rem, 85%); }
 
+/* Home package rows (partials/au/package-row): three cards in view plus a peek of the next one at the screen edge */
+.au-dotted { background-image: radial-gradient(#dfe3e6 1px, transparent 1.2px); background-size: 22px 22px; }
+@media (min-width: 64rem) {
+    .au-deck { --gap: 1.25rem; --peek: 3.75rem; gap: var(--gap); scroll-snap-type: none; overflow-anchor: none; }
+    .au-deck[data-deck='end'] { --gap: 1.875rem; --peek: 3.125rem; }
+    .au-deck > * { flex-basis: calc((100% - 3 * var(--gap) - var(--peek)) / 3); }
+    .au-deck article > a:first-child { aspect-ratio: 236 / 260; }
+    .au-deck article > a:first-child::after { content: ''; position: absolute; top: 1.25rem; right: 1.25rem; width: 2.75rem; height: 4px; background: var(--color-brand-orange); }
+    .au-deck article > div { padding-inline: .875rem; }
+    .au-deck article .btn { padding-inline: .8rem; }
+}
+
 /* Centre a text block on phones/tablets and keep it left-aligned on desktop (two-column) layouts.
    .mobile-center: below lg (1024px); .mobile-center-md: below md (768px), for blocks that sit beside a button from md. */
 @media (max-width: 63.98rem) {
