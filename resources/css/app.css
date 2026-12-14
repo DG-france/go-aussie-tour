@@ -316,6 +316,11 @@
 }
 @media (min-width: 64rem) { .au-mosaic { grid-template-rows: 16.875rem 13.125rem 16.875rem; } }
 
+/* Trip facts card on tour pages: the icon lifts and turns amber on hover */
+.au-fact-icon { transition: transform .3s, background-color .3s, color .3s; }
+@media (hover: hover) { .au-fact:hover .au-fact-icon { transform: translateY(-4px) rotate(-6deg); background: var(--color-brand-orange); color: var(--color-brand-navy); } }
+@media (prefers-reduced-motion: reduce) { .au-fact:hover .au-fact-icon { transform: none; } }
+
 /* Centre a text block on phones/tablets and keep it left-aligned on desktop (two-column) layouts.
    .mobile-center: below lg (1024px); .mobile-center-md: below md (768px), for blocks that sit beside a button from md. */
 @media (max-width: 63.98rem) {

@@ -22,7 +22,7 @@
 @endif
 
 @section('content')
-<section class="relative isolate flex min-h-[22rem] items-center overflow-hidden bg-brand-navy pb-12 pt-28 text-center text-white sm:min-h-[30rem]" aria-labelledby="pkg-title">
+<section class="relative isolate flex min-h-[22rem] items-center overflow-hidden bg-brand-navy pb-24 pt-28 text-center text-white sm:min-h-[32rem]" aria-labelledby="pkg-title">
     @if($cover)<x-picture :path="$cover->path" priority hires sizes="100vw" class="absolute inset-0 -z-20 h-full w-full object-cover"/>@endif
     <div class="absolute inset-0 -z-10 bg-brand-navy-dark/60" aria-hidden="true"></div>
     <div class="container-x max-w-4xl">
@@ -32,16 +32,40 @@
     </div>
 </section>
 
-<div class="bg-brand-navy-soft py-7 text-white">
-    <dl class="container-x grid grid-cols-1 gap-6 text-center sm:grid-cols-3">
-        @foreach(array_filter([
-            ['clock', 'Duration', '('.($package->nights + 1).' Days / '.$package->nights.' Nights)'],
-            ['sparkle', 'Price', $package->price_from ? '$'.number_format($package->price_from) : 'Price on request'],
-            $package->booked_total ? ['user', 'People going', $package->booked_total.'+ Booked'] : ['map', 'Tour type', $package->tourType->name],
-        ]) as [$icon, $label, $value])
-            <div><x-icon :name="$icon" class="mx-auto size-8"/><dt class="mt-2 text-sm uppercase">{{ $label }}</dt><dd class="font-bold text-brand-orange">{{ $value }}</dd></div>
-        @endforeach
-    </dl>
+{{-- Trip facts: a card lifted over the hero (duration, price, people going) with a way to the enquiry form. --}}
+@php
+    // line icons (hourglass, price tag, people, compass), as the source uses for these three facts
+    $glyphs = [
+        'duration' => '<path d="M6 3h12M6 21h12M8 3v3.5c0 1.6 4 3.6 4 5.5s-4 3.900-4 5.5V21M16 3v3.500c0 1.600-4 3.600-4 5.500s4 3.9 4 5.500V21"/>',
+        'price' => '<path d="M3 12.500V4a1 1 0 0 1 1-1h8.500L21 11.5 12.500 20z"/><circle cx="8" cy="8" r="1.6"/>',
+        'people' => '<circle cx="9" cy="8" r="3.4"/><path d="M2.800 20a6.200 6.200 0 0 1 12.400 0M16 5a3.400 3.400 0 0 1 0 6.200M17.500 14.3a6.200 6.200 0 0 1 3.700 5.700"/>',
+        'type' => '<circle cx="12" cy="12" r="9"/><path d="m15.500 8.500-2 5-5 2 2-5z"/>',
+    ];
+    $facts = [
+        ['duration', 'Duration', ($package->nights + 1).' Days', $package->nights.' Nights'],
+        ['price', 'Price', $package->price_from ? '$'.number_format($package->price_from) : 'On request', $package->hasSale() ? $package->wasLabel() : null],
+        $package->booked_total ? ['people', 'People going', $package->booked_total.'+', 'Booked'] : ['type', 'Tour type', $package->tourType->name, null],
+    ];
+@endphp
+<div class="relative z-10 -mt-12 px-4">
+    <div class="au-facts mx-auto max-w-5xl overflow-hidden rounded-2xl border-t-4 border-brand-orange bg-white shadow-[0_24px_50px_-24px_rgb(0_48_73/0.55)] lg:flex lg:items-stretch">
+        <dl class="grid flex-1 divide-y divide-brand-navy/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            @foreach($facts as [$glyph, $label, $value, $sub])
+                <div class="au-fact flex items-center gap-4 px-5 py-4 sm:flex-col sm:gap-3 sm:px-3 sm:py-6 sm:text-center lg:flex-row lg:justify-center lg:text-left">
+                    <span class="au-fact-icon grid size-14 shrink-0 place-items-center rounded-full bg-brand-navy text-brand-gold ring-4 ring-brand-orange/20">
+                        <svg viewBox="0 0 24 24" class="size-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $glyphs[$glyph] !!}</svg>
+                    </span>
+                    <div>
+                        <dt class="text-[0.68rem] font-black uppercase tracking-[0.16em] text-brand-blue">{{ $label }}</dt>
+                        <dd class="font-display text-[1.7rem] font-bold leading-tight text-brand-navy">{{ $value }}@if($sub) <span class="block font-sans text-xs font-bold uppercase tracking-wide text-ink-soft">{{ $sub }}</span>@endif</dd>
+                    </div>
+                </div>
+            @endforeach
+        </dl>
+        <div class="flex items-center justify-center bg-brand-mist px-5 py-5 lg:border-l lg:border-brand-navy/10">
+            <a href="#enquire" class="btn btn-primary w-full lg:w-auto">Enquire now <x-icon name="arrow-right" class="size-4"/></a>
+        </div>
+    </div>
 </div>
 
 <div class="container-x max-w-6xl py-14">
@@ -146,7 +170,7 @@
 
 <section class="bg-brand-navy-soft px-4 py-14" aria-labelledby="enquire">
     <div class="mx-auto max-w-3xl bg-white p-5 shadow-2xl sm:p-10">
-        <h2 id="enquire" class="text-center text-3xl font-bold uppercase text-brand-navy">Enquire Now</h2>
+        <h2 id="enquire" class="scroll-mt-32 text-center text-3xl font-bold uppercase text-brand-navy">Enquire Now</h2>
         <p class="mb-6 mt-1 text-center text-sm text-ink-soft">Check availability and start your booking…</p>
         <x-enquiry-form form-id="package-sidebar" form-name="package_quote" :package="$package" :extras="true" submit-label="Submit Enquiry"/>
     </div>
