@@ -24,7 +24,8 @@ class GoogleRatingBadgeTest extends TestCase
 
     public function test_the_badge_shows_only_when_switched_on_with_a_rating(): void
     {
-        // off by default: no rating is claimed until the owner enters the real one
+        // on by default with the figures the source publishes (owner asked for all its content); switched off it claims nothing
+        Setting::put('google_rating_enabled', '0'); Setting::flush();
         $this->get('/')->assertOk()->assertDontSee('Traveler Rating');
 
         Setting::put('google_rating_enabled', '1'); Setting::put('google_rating', '4.7'); Setting::flush();

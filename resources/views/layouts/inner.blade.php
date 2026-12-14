@@ -13,7 +13,13 @@
         <div class="container-x py-14 lg:py-20"><div class="min-w-0">@yield('main')</div></div>
     @endif
     @yield('after')
+    @if($adventureOn ?? false)@include('partials.au.adventure')@endif
     @if($testimonialsOn ?? true)@include('partials.au.reviews', ['testimonials' => $testimonials ?? null])@endif
+    @if($extrasOn ?? false)
+        @include('partials.au.payments')
+        @include('partials.au.partners')
+        @include('partials.au.journal')
+    @endif
     @if($contactToday ?? true)@include('partials.au.cta')@endif
 @endsection
 @section('flush_footer', '1')

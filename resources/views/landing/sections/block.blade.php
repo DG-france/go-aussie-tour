@@ -5,7 +5,7 @@
     $packs = collect($s['packages'] ?? [])->map(fn ($slug) => $packagesBySlug[$slug] ?? null)->filter();
     $wide = ! $photo;
 @endphp
-<section class="{{ $n % 2 ? 'bg-brand-mist' : 'bg-white' }} py-16" aria-labelledby="sec-{{ $n }}">
+<section data-reveal="up" class="{{ $n % 2 ? 'bg-brand-mist' : 'bg-white' }} py-16" aria-labelledby="sec-{{ $n }}">
     <div class="container-x">
         <div class="{{ $photo ? 'grid items-center gap-10 lg:grid-cols-2' : '' }}">
             @if($photo)

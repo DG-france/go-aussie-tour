@@ -273,6 +273,26 @@ function initCarousels() {
 }
 document.addEventListener('DOMContentLoaded', initCarousels);
 
+/** data-autoplay="5000": the row advances one card at a time and starts again at the end. Stops while someone is using it. */
+function initAutoplay() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('[data-autoplay]').forEach((track) => {
+        let busy = false, visible = false;
+        const hold = (v) => () => { busy = v; };
+        const zone = track.parentElement;
+        ['pointerenter', 'focusin', 'touchstart'].forEach((e) => zone.addEventListener(e, hold(true), { passive: true }));
+        ['pointerleave', 'focusout', 'touchend'].forEach((e) => zone.addEventListener(e, hold(false), { passive: true }));
+        new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { threshold: 0.3 }).observe(track);
+        setInterval(() => {
+            const [a, b] = track.children;
+            if (busy || !visible || document.hidden || !b) return;
+            const end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+            track.scrollTo({ left: end ? 0 : track.scrollLeft + (b.offsetLeft - a.offsetLeft), behavior: 'smooth' });
+        }, Number(track.dataset.autoplay) || 5000);
+    });
+}
+document.addEventListener('DOMContentLoaded', initAutoplay);
+
 /** Mouse drag-to-scroll for [data-drag-scroll] rows (touch already scrolls natively). */
 function initDragScroll() {
     document.querySelectorAll('[data-drag-scroll]').forEach((el) => {

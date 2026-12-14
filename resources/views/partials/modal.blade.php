@@ -1,7 +1,7 @@
 {{-- Global enquiry modal. Opened with $store.modal.show({form, packageId, packageName, title, prefill}) --}}
 @php $pct = trim($site['modal_discount_percent'] ?? ''); @endphp
 <div id="enquiry-modal" x-data x-show="$store.modal.open" x-cloak @keydown.escape.window="$store.modal.hide()"
-     data-title="{{ $pct !== '' ? "Fill out this form, save up to {$pct}% on your trip" : 'Start your adventure: get a free quote' }}"
+     data-title="{{ $pct !== '' ? "Fill out this form, save up to {$pct}% on your trip" : 'Start Your Australia Quote' }}"
      data-subtitle="It takes less than a minute. No obligation."
      class="fixed inset-0 z-[60] flex items-start sm:items-center justify-center p-2 sm:p-6 overflow-y-auto"
      role="dialog" aria-modal="true" aria-labelledby="modal-title">

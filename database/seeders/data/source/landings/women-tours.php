@@ -193,6 +193,7 @@ return [
             ],
         ],
         ['type' => 'places'],
+        ['type' => 'reviews', 'intro' => 'Read what women’s groups have to say about their Australian journeys, from seamless planning and thoughtful itineraries to unforgettable experiences shared together.'],
         [
             'type' => 'block',
             'eyebrow' => 'Women’s Group Tours',
@@ -205,5 +206,7 @@ return [
             'packages' => [],
             'button' => '',
         ],
+        ['type' => 'payments'],
+        ['type' => 'partners'],
     ],
 ];

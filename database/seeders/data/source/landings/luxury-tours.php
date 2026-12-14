@@ -191,6 +191,7 @@ return [
             ],
         ],
         ['type' => 'places'],
+        ['type' => 'reviews', 'intro' => 'From private escapes to unforgettable experiences, our travelers value the personal service, thoughtful planning, and exceptional details that make every journey special.'],
         [
             'type' => 'block',
             'eyebrow' => 'Luxury Australia Journeys',
@@ -203,5 +204,7 @@ return [
             'packages' => [],
             'button' => '',
         ],
+        ['type' => 'payments'],
+        ['type' => 'partners'],
     ],
 ];

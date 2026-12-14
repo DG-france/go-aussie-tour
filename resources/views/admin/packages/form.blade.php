@@ -79,7 +79,9 @@
         <h2 class="text-xl">Content</h2>
         <x-admin.rich name="description" label="Full description" :value="$package->description"/>
         <div class="grid gap-4 sm:grid-cols-2">
-            <x-admin.field name="inclusions" label="Included (one per line)" type="textarea" :rows="5" :value="implode(PHP_EOL, $package->inclusions ?? [])"/>
+            <x-admin.field name="booked_month" label="People booked this month (tour card)" type="number" :value="$package->booked_month" help="Fixed number shown on the card. Blank hides it. Only show figures you can back up."/>
+            <x-admin.field name="booked_total" label="People going (tour page)" type="number" :value="$package->booked_total" help="Blank hides it."/>
+            <x-admin.field name="inclusions" label="Included (one per line; a line ending with : is a heading)" type="textarea" :rows="5" :value="implode(PHP_EOL, $package->inclusions ?? [])"/>
             <x-admin.field name="exclusions" label="Not included (one per line)" type="textarea" :rows="5" :value="implode(PHP_EOL, $package->exclusions ?? [])"/>
         </div>
     </section>

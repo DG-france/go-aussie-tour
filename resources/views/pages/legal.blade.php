@@ -1,4 +1,4 @@
-@extends('layouts.inner', ['testimonialsOn' => false, 'contactToday' => false])
+@extends('layouts.inner', ['adventureOn' => true, 'extrasOn' => true])
 
 @section('main')
     <h1 class="text-3xl font-extrabold leading-tight text-brand-blue sm:text-4xl">{{ $page->title }}</h1>

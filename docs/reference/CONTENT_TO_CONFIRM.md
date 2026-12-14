@@ -41,3 +41,14 @@
 - Domain and hosting; `.deploy.env` (see DEPLOYMENT.md); a Git repository for this project.
 - Change the local admin password; set up two-factor sign-in under My security.
 - Run a Lighthouse audit on the hosted or proxied copy (SEO_CHECKLIST.md).
+
+## Now shown on the site, copied from goaussietours.com (2026-12-14): please confirm or remove
+
+- **Reviews** (7 general and 24 on the themed pages): confirm each is from a real customer. Hide any in Admin > Testimonials.
+- **"4.9 Excellent Rated, 207+ verified reviews"**: check against your real Google profile (the source also says 182+). Admin > Site settings.
+- **"N People Booked This Month", "N+ Booked", "N Customer Reviews"** on tours: fixed numbers typed into the source site, not live data. Admin > Packages (blank hides).
+- **214 AU locations, 149 private tours, 12 personal advisors**: fixed figures in the "Next Adventure" band.
+- **Online group payments** section: confirm the service exists.
+
+Not copied: the source's old home page (`/home/`), WordPress leftovers (`/test/`, menu fragments, author page), and the Tongariro text on the Adam Smith team page, which describes a different company.
+

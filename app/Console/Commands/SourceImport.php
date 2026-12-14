@@ -2,6 +2,9 @@
 
 namespace App\Console\Commands;
 
+use App\Models\Setting;
+use App\Models\Testimonial;
+use App\Models\Faq;
 use App\Models\Destination;
 use App\Models\Media;
 use App\Models\Package;
@@ -28,7 +31,7 @@ use Illuminate\Support\Str;
 class SourceImport extends Command
 {
     protected $signature = 'source:import
-        {--only= : Comma list of parts: packages,landings,team,posts}
+        {--only= : Comma list of parts: packages,landings,team,posts,extras}
         {--refresh : Overwrite rows that already exist}
         {--no-images : Do not download photos (rows are imported without them)}';
 
@@ -67,6 +70,7 @@ class SourceImport extends Command
             $run('landings') && $this->landings();
             $run('team') && $this->team();
             $run('posts') && $this->posts();
+            $run('extras') && $this->extras();
         } finally {
             $lock->release();
         }
@@ -264,5 +268,60 @@ class SourceImport extends Command
                 $this->line("  {$p['slug']}");
             }
         }
+    }
+
+    // ---------------------------------------------------------------- booked / review numbers, maps, reviews, FAQ groups
+
+    /**
+     * What the first import left out (data/source/extras.json). Only fills what is empty, so numbers, reviews and lists
+     * edited in the admin are never overwritten, and it is safe to run on every deploy.
+     */
+    private function extras(): void
+    {
+        $this->info('Extras');
+        $data = $this->json('extras.json');
+
+        foreach (Package::whereIn('slug', array_keys($data['packages']))->get() as $pkg) {
+            $e = $data['packages'][$pkg->slug];
+            foreach (['booked_month' => 'booked_month', 'booked_total' => 'booked_total', 'reviews' => 'review_count'] as $from => $column) {
+                if ($pkg->{$column} === null && isset($e[$from])) {
+                    $pkg->{$column} = $e[$from];
+                }
+            }
+            // the imported list lost its headings ("Self Drive:", "Exclusive Experiences:")
+            if (isset($e['includes']) && ! collect($pkg->inclusions)->contains(fn ($i) => str_ends_with($i, ':'))) {
+                $pkg->inclusions = $e['includes'];
+            }
+            if (! $pkg->map_image && isset($e['map'])) {
+                $pkg->map_image = $this->image($e['map'], "Route map: {$pkg->title}");
+            }
+            if (isset($e['highlights'])) {
+                $pkg->highlights = array_map(fn ($h) => is_array($h) && ($h['text'] ?? '') === '' && isset($e['highlights'][$h['title']])
+                    ? ['text' => $e['highlights'][$h['title']]] + $h : $h, $pkg->highlights ?? []);
+            }
+            if (isset($e['note']) && ! str_contains((string) $pkg->description, 'request to upgrade')) {
+                $pkg->description .= '<p>'.e($e['note']).'</p>';
+            }
+            $pkg->save();
+        }
+
+        // the source's reviews: the seven general ones are switched on once, the themed pages' own are added
+        if (Setting::get('source_reviews_imported') !== '1') {
+            Testimonial::where('source', 'goaussietours.com')->update(['is_active' => true]);
+            $styles = TravelStyle::pluck('id', 'slug');
+            foreach ($data['themes'] as $theme => $block) {
+                $style = $styles[str_replace('-tours', '', $theme)] ?? null;
+                foreach ($style ? $block['items'] : [] as $n => $r) {
+                    Testimonial::firstOrCreate(['name' => $r['name'], 'travel_style_id' => $style],
+                        ['quote' => $r['quote'], 'source' => 'goaussietours.com', 'is_placeholder' => false, 'is_active' => true, 'sort' => 100 + $n]);
+                }
+            }
+            Setting::put('source_reviews_imported', '1');
+        }
+
+        foreach ($data['faq_topics'] as $question => $topic) {
+            Faq::whereNull('topic')->where('question', $question)->update(['topic' => $topic]);
+        }
+        $this->line('  done');
     }
 }

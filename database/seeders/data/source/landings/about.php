@@ -12,9 +12,9 @@ return [
             'At GoAussieTours, we specialize in creating unforgettable experiences across one of the world’s most spectacular destinations. From the sun-drenched shores of the Great Barrier Reef to the ancient, red heart of the rugged Outback, we design custom journeys that immerse you in the true spirit of Australia.',
             'Whether you’re looking for a self-drive adventure, a luxurious chauffeur-driven journey, or a comfortable guided coach tour, we offer seamless, flexible, and deeply enriching travel experiences. Our mission is simple: to help travelers tick off their bucket lists and enjoy a once-in-a-lifetime journey through the breathtaking Land Down Under.']],
         ['type' => 'block', 'title' => 'What Sets Us Apart', 'image' => 'src:2026/07/What-Sets-Us-Apart-3.webp', 'items' => [
-            ['title' => 'Custom-Tailored Adventures', 'text' => 'Personalized tours built entirely around your unique travel style—whether you crave independent road trips, chauffeured luxury, or group fun.'],
-            ['title' => 'Stress-Free Travel', 'text' => 'We handle every intricate detail from premium vehicles to accommodations and local tours, so your only job is to relax and enjoy the journey.'],
-            ['title' => 'A Personal Touch', 'text' => 'We believe no two travelers are alike. Our dedicated local specialists work one-on-one with you to design a perfect, custom itinerary.'],
+            ['title' => 'Custom-Tailored Adventures', 'text' => 'Whether you seek independence, luxury, or group fun, we create personalized tours for you.'],
+            ['title' => 'Stress-Free Travel', 'text' => 'From flights to activities, we handle all the details so you can fully enjoy your journey.'],
+            ['title' => 'A Personal Touch', 'text' => 'Every traveler is unique, and we go the extra mile to make sure your trip is just for you.'],
         ], 'button' => 'Get a quote'],
         ['type' => 'block', 'title' => 'Our Story', 'image' => 'src:2026/07/Our-Story-3.webp', 'paras' => [
             'GoAussieTours was born from a love of adventure and a deep appreciation for Australia’s diverse natural beauty. What began as sharing local insider knowledge with friends has grown into a trusted travel company serving adventurers, families, and explorers from all over the world.',

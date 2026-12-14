@@ -26,5 +26,10 @@
     </div>
 </section>
 @include('partials.au.cta')
+@include('partials.au.adventure')
+@include('partials.au.reviews')
+@include('partials.au.payments')
+@include('partials.au.partners')
+@include('partials.au.cta')
 @endsection
 @section('flush_footer', '1')

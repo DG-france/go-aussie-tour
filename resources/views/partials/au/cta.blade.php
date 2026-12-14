@@ -1,6 +1,6 @@
 {{-- "Ready to Discover Australia Your Way?" --}}
 @php $tel = preg_replace('/[^0-9+]/', '', $site['phone'] ?? ''); @endphp
-<section class="bg-white py-16 text-center" aria-labelledby="ready">
+<section class="bg-white py-16 text-center" aria-labelledby="ready" data-reveal="up">
     <div class="container-x max-w-3xl">
         <p class="au-eyebrow justify-center">Start your journey</p>
         <h2 id="ready" class="au-h2 mt-3">Ready to Discover <span class="au-accent">Australia Your Way?</span></h2>

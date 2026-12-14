@@ -163,6 +163,8 @@ class PackageController extends AdminController
             'highlights.*.text' => ['nullable', 'string', 'max:500'],
             'highlights.*.image' => ['nullable', 'string', 'max:255', 'exists:media,path'],
             'inclusions' => ['nullable', 'string', 'max:5000'],
+            'booked_month' => ['nullable', 'integer', 'min:0', 'max:65000'],
+            'booked_total' => ['nullable', 'integer', 'min:0', 'max:65000'],
             'exclusions' => ['nullable', 'string', 'max:5000'],
             'sort' => ['nullable', 'integer', 'min:0'],
             'seo_title' => ['nullable', 'string', 'max:70'],
@@ -188,7 +190,7 @@ class PackageController extends AdminController
             'title' => $data['title'],
             'slug' => $this->slug(Package::class, $data['slug'] ?? null, $data['title'], $package->id),
             'tour_type_id' => $data['tour_type_id'], 'destination_id' => $data['destination_id'],
-            'nights' => $data['nights'], 'price_from' => $data['price_from'] ?? null, 'price_was' => $data['price_was'] ?? null, 'rating' => $data['rating'] ?? null, 'review_count' => $data['review_count'] ?? null, 'currency' => $data['currency'],
+            'nights' => $data['nights'], 'price_from' => $data['price_from'] ?? null, 'price_was' => $data['price_was'] ?? null, 'rating' => $data['rating'] ?? null, 'review_count' => $data['review_count'] ?? null, 'booked_month' => $data['booked_month'] ?? null, 'booked_total' => $data['booked_total'] ?? null, 'currency' => $data['currency'],
             'summary' => $data['summary'] ?? null,
             'description' => $this->clean($data['description'] ?? null),
             'highlights' => collect($data['highlights'] ?? [])->filter(fn ($h) => filled($h['title'] ?? null))

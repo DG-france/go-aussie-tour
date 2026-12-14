@@ -70,7 +70,7 @@ class FaqController extends AdminController
     private function data(Request $request): array
     {
         $d = $request->validate([
-            'question' => ['required', 'string', 'max:250'], 'answer' => ['required', 'string', 'max:3000'], 'sort' => ['nullable', 'integer', 'min:0'],
+            'question' => ['required', 'string', 'max:250'], 'topic' => ['nullable', 'string', 'max:60'], 'answer' => ['required', 'string', 'max:3000'], 'sort' => ['nullable', 'integer', 'min:0'],
             'place' => ['nullable', 'string', Rule::in(array_keys($this->places()))],
         ]);
 

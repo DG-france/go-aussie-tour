@@ -193,6 +193,7 @@ return [
             ],
         ],
         ['type' => 'places'],
+        ['type' => 'reviews', 'intro' => 'Hear from travelers who enjoyed a more relaxed way to discover Australia, with comfortable arrangements, thoughtful pacing, and memorable experiences along the way.'],
         [
             'type' => 'block',
             'eyebrow' => 'Senior Australia Tours',
@@ -205,5 +206,7 @@ return [
             'packages' => [],
             'button' => '',
         ],
+        ['type' => 'payments'],
+        ['type' => 'partners'],
     ],
 ];

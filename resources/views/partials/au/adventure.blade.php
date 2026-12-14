@@ -1,13 +1,6 @@
-{{-- "Embark on Your Next Adventure" band. The counters are real database counts (the source's fixed figures are not copied). --}}
-@php
-    $counts = array_filter([
-        [\App\Models\Package::published()->where('is_sample', false)->count(), 'Tour packages'],
-        [\App\Models\Destination::where('is_active', true)->count(), 'Destinations'],
-        [\App\Models\TeamMember::active()->count(), 'Travel consultants'],
-        [7, 'Days support'],
-    ], fn ($c) => $c[0] > 0);
-@endphp
-<section class="relative isolate overflow-hidden bg-brand-navy py-20 text-center text-white" aria-labelledby="adventure">
+{{-- "Embark on Your Next Adventure" band. The four figures are the ones goaussietours.com publishes [CONFIRM]. --}}
+@php $counts = [[214, 'AU Locations'], [149, 'Private Tours'], [12, 'Personal Advisors'], [7, 'Days Support']]; @endphp
+<section class="relative isolate overflow-hidden bg-brand-navy py-20 text-center text-white" aria-labelledby="adventure" data-reveal="up">
     @if($bg = \App\Models\Media::byStem('au-band-adventure'))<x-picture :path="$bg->path" alt="" sizes="100vw" class="absolute inset-0 -z-20 h-full w-full object-cover"/>@endif
     <div class="absolute inset-0 -z-10 bg-brand-navy-dark/60" aria-hidden="true"></div>
     <div class="container-x max-w-4xl">

@@ -193,6 +193,7 @@ return [
             ],
         ],
         ['type' => 'places'],
+        ['type' => 'reviews', 'intro' => 'Real journeys, personal experiences, and unforgettable moments across Australia. Hear how our private travelers enjoyed greater freedom, thoughtful planning, and memorable experiences tailored around their way of traveling.'],
         [
             'type' => 'block',
             'eyebrow' => 'Private Australia Journeys',
@@ -205,5 +206,7 @@ return [
             'packages' => [],
             'button' => '',
         ],
+        ['type' => 'payments'],
+        ['type' => 'partners'],
     ],
 ];

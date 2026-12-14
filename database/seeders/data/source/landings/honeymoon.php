@@ -160,6 +160,7 @@ return [
             ],
         ],
         ['type' => 'places'],
+        ['type' => 'reviews', 'intro' => 'Hear from couples who celebrated their new chapter with romantic escapes, beautifully planned experiences, and unforgettable moments together.'],
         [
             'type' => 'block',
             'eyebrow' => 'An Escape for Two',
@@ -172,5 +173,7 @@ return [
             'packages' => [],
             'button' => '',
         ],
+        ['type' => 'payments'],
+        ['type' => 'partners'],
     ],
 ];

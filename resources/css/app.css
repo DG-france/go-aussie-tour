@@ -246,6 +246,21 @@
 .au-row::-webkit-scrollbar { display: none; }
 .au-row > * { flex: 0 0 min(18.5rem, 85%); scroll-snap-align: start; }
 
+/* Hover effects of goaussietours.com: cards lift and their photo zooms, boxes gain an amber border */
+.au-lift { transition: transform .3s, box-shadow .3s, border-color .25s; }
+.au-zoom img { transition: transform .6s ease; }
+.au-box { transition: transform .3s, border-color .25s, box-shadow .3s; }
+.au-perk > span:first-child { transition: background-color .2s, color .2s, border-color .2s; }
+@media (hover: hover) {
+    .au-lift:hover { transform: translateY(-6px); box-shadow: 0 22px 40px -22px rgb(0 48 73 / .55); }
+    .au-zoom:hover img { transform: scale(1.06); }
+    .au-box:hover { transform: translateY(-4px); border-color: var(--color-brand-orange); box-shadow: 0 18px 32px -22px rgb(0 48 73 / .55); }
+    .au-perk:hover > span:first-child { background: var(--color-brand-orange); border-color: var(--color-brand-orange); color: var(--color-brand-navy); }
+}
+@media (prefers-reduced-motion: reduce) { .au-lift:hover, .au-box:hover, .au-zoom:hover img { transform: none; } }
+.au-ticker .marquee-track { animation-duration: 40s; }
+.au-reviews > * { flex-basis: min(24rem, 85%); }
+
 /* Centre a text block on phones/tablets and keep it left-aligned on desktop (two-column) layouts.
    .mobile-center: below lg (1024px); .mobile-center-md: below md (768px), for blocks that sit beside a button from md. */
 @media (max-width: 63.98rem) {

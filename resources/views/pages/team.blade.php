@@ -1,6 +1,6 @@
 {{-- Meet The Team, laid out like goaussietours.com/meet-our-team: consultant cards (photo, name, intro) with a
      "See More" profile pop-up. People: Admin > Team; intro text: Admin > Pages > Meet Our Team. --}}
-@extends('layouts.inner', ['sidebar' => false])
+@extends('layouts.inner', ['adventureOn' => true, 'extrasOn' => true, 'sidebar' => false])
 
 @section('main')
     <div class="text-center">

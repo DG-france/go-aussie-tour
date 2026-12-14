@@ -1,6 +1,6 @@
-{{-- Package page, laid out like goaussietours.com/package/*: photo hero with the title, duration / price strip,
-     "Package Itinerary" with Itinerary Details, Tour Highlights, Overnights and Package Includes, then related trips.
-     The enquiry form sits beside the itinerary (package sidebar form). --}}
+{{-- Package page, laid out like goaussietours.com/package/*: photo hero with the title and survey, duration / price /
+     people going strip, "Package Itinerary" tabs, the Enquire Now band (package sidebar form), reviews, payments,
+     partners, articles and the closing call to action. --}}
 @extends('layouts.app')
 
 @php
@@ -10,6 +10,7 @@
         'highlights' => $highlights ? 'Tour Highlights' : null,
         'overnights' => $package->overnights ? 'Overnights' : null,
         'includes' => $package->inclusions ? 'Package Includes' : null,
+        'map' => $package->map_image ? 'Map' : null,
     ]);
     $first = array_key_first($tabs);
     $cover = \App\Models\Media::forPath($package->coverPath());
@@ -27,6 +28,7 @@
     <div class="container-x max-w-4xl">
         <h1 id="pkg-title" class="text-3xl font-bold uppercase sm:text-5xl">{{ $package->title }}</h1>
         @if($package->summary)<p class="mx-auto mt-4 max-w-2xl text-sm sm:text-base">{{ $package->summary }}</p>@endif
+        <div class="mx-auto mt-6 max-w-2xl text-left"><x-hero-survey/></div>
     </div>
 </section>
 
@@ -35,14 +37,14 @@
         @foreach(array_filter([
             ['clock', 'Duration', '('.($package->nights + 1).' Days / '.$package->nights.' Nights)'],
             ['sparkle', 'Price', $package->price_from ? '$'.number_format($package->price_from) : 'Price on request'],
-            ['map', 'Tour type', $package->tourType->name],
+            $package->booked_total ? ['user', 'People going', $package->booked_total.'+ Booked'] : ['map', 'Tour type', $package->tourType->name],
         ]) as [$icon, $label, $value])
             <div><x-icon :name="$icon" class="mx-auto size-8"/><dt class="mt-2 text-sm uppercase">{{ $label }}</dt><dd class="font-bold text-brand-orange">{{ $value }}</dd></div>
         @endforeach
     </dl>
 </div>
 
-<div class="container-x grid items-start gap-10 py-14 lg:grid-cols-[minmax(0,1fr)_23rem]">
+<div class="container-x max-w-6xl py-14">
     <div class="min-w-0">
         @if($package->is_sample)
             <p class="mb-6 border-2 border-brand-gold bg-brand-sky-light p-4 font-bold">SAMPLE package: itinerary, inclusions and pricing are placeholders and will be replaced.</p>
@@ -101,15 +103,27 @@
                     <section id="panel-overnights" role="tabpanel" aria-labelledby="tab-overnights" x-show="tab === 'overnights'" x-cloak class="pt-8">
                         <h2 class="text-2xl font-bold text-brand-navy">Accommodations</h2>
                         <ul class="mt-4 list-disc space-y-2 pl-6 text-sm">
-                            @foreach($package->overnights as $o)<li>@if(! empty($o['nights'])){{ $o['nights'] }} {{ \Illuminate\Support\Str::plural('night', $o['nights']) }}: @endif{{ $o['place'] ?? '' }}</li>@endforeach
+                            @foreach($package->overnights as $o)<li>@if(! empty($o['nights'])){{ $o['nights'] }} {{ \Illuminate\Support\Str::plural('night', $o['nights']) }} in @endif{{ $o['place'] ?? '' }}</li>@endforeach
                         </ul>
+                    </section>
+                @endif
+
+                @if($package->map_image)
+                    <section id="panel-map" role="tabpanel" aria-labelledby="tab-map" x-show="tab === 'map'" x-cloak class="pt-8">
+                        <h2 class="text-2xl font-bold text-brand-navy">Route Map</h2>
+                        <x-picture :path="$package->map_image" :alt="'Route map: '.$package->title" sizes="(min-width: 768px) 40rem, 92vw" class="mx-auto mt-4 w-full max-w-2xl"/>
                     </section>
                 @endif
 
                 @if($package->inclusions)
                     <section id="panel-includes" role="tabpanel" aria-labelledby="tab-includes" x-show="tab === 'includes'" x-cloak class="pt-8">
                         <h2 class="text-2xl font-bold text-brand-navy">Package Includes</h2>
-                        <ul class="mt-4 space-y-2 text-sm">@foreach($package->inclusions as $i)<li class="flex items-start gap-2"><x-icon name="check" class="mt-0.5 size-4 shrink-0 text-brand-blue"/>{{ $i }}</li>@endforeach</ul>
+                        <ul class="mt-4 space-y-2 text-sm">
+                            @foreach($package->inclusions as $i)
+                                @if(str_ends_with($i, ':'))<li class="pt-3 font-bold text-brand-navy">{{ $i }}</li>
+                                @else<li class="flex items-start gap-2"><x-icon name="check" class="mt-0.5 size-4 shrink-0 text-brand-blue"/>{{ $i }}</li>@endif
+                            @endforeach
+                        </ul>
                     </section>
                 @endif
             </div>
@@ -128,22 +142,20 @@
         @endif
     </div>
 
-    <aside class="border-t-[10px] border-brand-navy-soft bg-brand-sky-light p-5 shadow-card" aria-labelledby="enquire">
-        <h2 id="enquire" class="text-center text-2xl font-bold uppercase text-brand-navy">Enquire Now</h2>
-        <p class="mb-4 mt-1 text-center text-sm text-ink-soft">Check availability and start your booking…</p>
-        <x-enquiry-form form-id="package-sidebar" form-name="package_quote" :package="$package" :extras="true" submit-label="Submit Enquiry"/>
-    </aside>
 </div>
 
-@if($related->isNotEmpty())
-    <section class="bg-brand-sky-light py-16" aria-labelledby="related">
-        <div class="container-x">
-            @include('partials.au.heading', ['id' => 'related', 'eyebrow' => 'Signature Journeys', 'title' => 'You may also', 'accent' => 'like these trips'])
-            <div class="mx-auto mt-10 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">@foreach($related as $p)<x-au-trip-card :package="$p"/>@endforeach</div>
-        </div>
-    </section>
-@endif
+<section class="bg-brand-navy-soft px-4 py-14" aria-labelledby="enquire">
+    <div class="mx-auto max-w-3xl bg-white p-5 shadow-2xl sm:p-10">
+        <h2 id="enquire" class="text-center text-3xl font-bold uppercase text-brand-navy">Enquire Now</h2>
+        <p class="mb-6 mt-1 text-center text-sm text-ink-soft">Check availability and start your booking…</p>
+        <x-enquiry-form form-id="package-sidebar" form-name="package_quote" :package="$package" :extras="true" submit-label="Submit Enquiry"/>
+    </div>
+</section>
+
 @include('partials.au.reviews')
+@include('partials.au.payments')
+@include('partials.au.partners')
+@include('partials.au.journal')
 @include('partials.au.cta')
 @endsection
 @section('flush_footer', '1')

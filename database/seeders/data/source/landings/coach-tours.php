@@ -24,5 +24,6 @@ return [
         ['type' => 'reviews'],
         ['type' => 'payments'],
         ['type' => 'partners'],
+        ['type' => 'cta'],
     ],
 ];

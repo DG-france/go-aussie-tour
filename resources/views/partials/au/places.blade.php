@@ -1,5 +1,5 @@
 {{-- "From Coast to Outback" photo tiles. --}}
-<section class="bg-brand-navy py-16 text-white" aria-labelledby="places">
+<section class="bg-brand-navy py-16 text-white" aria-labelledby="places" data-reveal="up">
     <div class="container-x">
         <p class="au-eyebrow on-dark">Iconic destinations</p>
         <h2 id="places" class="au-h2 mt-3 !text-white">From Coast <span class="text-brand-gold italic">to Outback</span></h2>

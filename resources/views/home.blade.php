@@ -33,7 +33,7 @@
 </section>
 
 @if($ticker->isNotEmpty())
-    <div class="marquee bg-brand-orange py-2.5 text-xs font-black uppercase text-brand-navy" aria-hidden="true">
+    <div class="marquee au-ticker bg-brand-orange py-2.5 text-xs font-black uppercase text-brand-navy" aria-hidden="true">
         <div class="marquee-track">
             @foreach([1, 2] as $copy)
                 @foreach($ticker as $t)<span class="whitespace-nowrap px-6">{{ $t }} <span class="pl-8">•</span></span>@endforeach
@@ -44,7 +44,7 @@
 
 @include('partials.au.promises')
 
-<section class="bg-brand-mist py-16" aria-labelledby="crafted">
+<section class="bg-brand-mist py-16" aria-labelledby="crafted" data-reveal="up">
     <div class="container-x grid items-center gap-10 lg:grid-cols-2">
         <div class="aspect-[4/5] overflow-hidden bg-brand-sky">
             @if($p = $media('au-about'))<x-picture :path="$p->path" sizes="(min-width: 1024px) 40rem, 92vw" class="h-full w-full object-cover"/>@endif
@@ -57,7 +57,7 @@
                 @foreach([['100% Tailored Itineraries', 'Your dream Australian vacation requires careful planning. We meticulously design every single aspect to match your unique travel desires.'],
                     ['Expert Local Knowledge', 'Discover hidden gems across the country. Our dedicated Australian specialists provide insider recommendations you simply will not find anywhere.'],
                     ['Zero Stress Planning', 'Leave the stressful logistics completely to us. We secure your premium accommodations, comfortable transport, and unforgettable daily sightseeing activities.']] as [$t, $x])
-                    <li class="flex gap-4 border border-gray-200 bg-white p-4">
+                    <li class="au-box flex gap-4 border border-gray-200 bg-white p-4">
                         <span class="grid size-9 shrink-0 place-items-center bg-brand-blue text-white"><x-icon name="check" class="size-5"/></span>
                         <span><span class="block font-bold text-brand-navy">{{ $t }}</span><span class="mt-1 block text-sm text-ink-soft">{{ $x }}</span></span>
                     </li>
@@ -68,7 +68,7 @@
     </div>
 </section>
 
-<section class="bg-white py-16" aria-labelledby="ways">
+<section class="bg-white py-16" aria-labelledby="ways" data-reveal="up">
     <div class="container-x">
         <div class="grid items-end gap-4 lg:grid-cols-2">
             <div class="mobile-center">
@@ -88,14 +88,14 @@
                     };
                     $photo = ($stem ? $media($stem)?->path : null) ?: $type->image;
                 @endphp
-                <li class="relative isolate flex min-h-[27rem] flex-col justify-end overflow-hidden bg-brand-navy p-6 text-white shadow-card">
+                <li class="au-lift au-zoom relative isolate flex min-h-[27rem] flex-col justify-end overflow-hidden bg-brand-navy p-6 text-white shadow-card">
                     @if($photo)<x-picture :path="$photo" alt="" sizes="(min-width: 1024px) 28rem, 92vw" class="absolute inset-0 -z-20 h-full w-full object-cover"/>@endif
                     <div class="absolute inset-0 -z-10 bg-gradient-to-t from-brand-navy-dark via-brand-navy-dark/60 to-transparent" aria-hidden="true"></div>
                     <span class="absolute left-4 top-4 bg-brand-blue px-2.5 py-1 text-[0.65rem] font-black uppercase">{{ $type->name }}</span>
                     <h3 class="text-xl font-bold">{{ $cardTitle }}</h3>
                     <p class="mt-2 text-sm text-white/85">{{ $type->summary }}</p>
                     <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
-                        <button type="button" class="btn btn-primary btn-sm" data-title="Get a quote" data-prefill="Interested in: {{ $type->name }}."
+                        <button type="button" class="btn btn-primary btn-sm" data-title="{{ \App\Support\QuoteTitle::for($type->slug) }}" data-prefill="Interested in: {{ $type->name }}."
                                 @click="$store.modal.show({form:'package_quote', ...$el.dataset})">Get a quote</button>
                         <a href="{{ route('tours.show', $type->slug) }}" class="inline-flex items-center gap-2 text-sm font-black uppercase text-brand-gold">{{ $explore }} <x-icon name="arrow-right" class="size-4"/></a>
                     </div>

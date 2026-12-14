@@ -1,7 +1,7 @@
 {{-- Testimonials, laid out like goaussietours.com/testimonial: survey hero, a carousel of reviews on the left with the
      "More reasons to choose us" sidebar on the right, Contact Us Today. Cards: Admin > Testimonials.
      (The source's Google reviews widget was removed from this page at the owner's request.) --}}
-@extends('layouts.inner', ['testimonialsOn' => false])
+@extends('layouts.inner', ['adventureOn' => true, 'extrasOn' => true, 'testimonialsOn' => false])
 
 @section('main')
     @if($testimonials->isNotEmpty())

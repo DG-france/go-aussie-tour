@@ -59,9 +59,9 @@ return [
         'lockout_minutes' => '30',
         'lockout_alert_emails' => '',
         'gtm_id' => '',
-        'google_rating_enabled' => '0',   // OFF until a figure from the real Google profile is entered: [CONFIRM] (the source shows 4.9 with 182+ in one place, 207+ in another)
-        'google_rating' => '',
-        'google_reviews_count' => '',
+        'google_rating_enabled' => '1',   // the figures goaussietours.com shows (copied 2026-12-14, owner asked for all content): [CONFIRM] against the real Google profile
+        'google_rating' => '4.9',
+        'google_reviews_count' => '207',
         'google_reviews_url' => '',
         'recaptcha_site_key' => '',
         'recaptcha_secret_key' => '',

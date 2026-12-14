@@ -188,6 +188,7 @@ return [
             ],
         ],
         ['type' => 'places'],
+        ['type' => 'reviews', 'intro' => 'Hear from travelers who enjoyed a seamless Australian adventure with expert guidance, carefully planned days, and memorable experiences from start to finish.'],
         [
             'type' => 'block',
             'eyebrow' => 'Effortless Australian Adventures',
@@ -200,5 +201,7 @@ return [
             'packages' => [],
             'button' => '',
         ],
+        ['type' => 'payments'],
+        ['type' => 'partners'],
     ],
 ];

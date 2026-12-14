@@ -1,4 +1,4 @@
-<section aria-labelledby="sec-{{ $n }}">
+<section data-reveal="up" aria-labelledby="sec-{{ $n }}">
     <div class="bg-brand-blue py-10 text-center text-white"><h2 id="sec-{{ $n }}" class="container-x text-2xl font-bold uppercase">{{ $s['title'] }}</h2></div>
     @foreach($s['items'] as $i => [$title, $text, $image])
         <div class="py-14 {{ $i % 2 ? 'bg-brand-sky-light' : 'bg-white' }}">

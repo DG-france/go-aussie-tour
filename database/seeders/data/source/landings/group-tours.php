@@ -173,6 +173,7 @@ return [
             ],
         ],
         ['type' => 'places'],
+        ['type' => 'reviews', 'intro' => 'Real experiences from travelers who explored Australia in a small group, with thoughtfully planned days, unforgettable places, and plenty of moments to share.'],
         [
             'type' => 'block',
             'eyebrow' => 'Australia Awaits Your Group',
@@ -185,5 +186,7 @@ return [
             'packages' => [],
             'button' => '',
         ],
+        ['type' => 'payments'],
+        ['type' => 'partners'],
     ],
 ];

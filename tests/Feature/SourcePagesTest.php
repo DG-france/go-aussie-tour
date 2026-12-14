@@ -91,7 +91,7 @@ class SourcePagesTest extends TestCase
             'overnights' => [['place' => 'London', 'nights' => 5]], 'inclusions' => ['Daily Breakfast'], 'highlights' => ['See the Crown Jewels.']]);
 
         $this->get($pkg->url())->assertOk()->assertSee('Icons of Tasmania (6 Days)')->assertSeeInOrder(['Day 1', 'HISTORIC LONDON'])
-            ->assertSee('5 nights: London')->assertSee('Daily Breakfast')->assertSee('See the Crown Jewels.')->assertSee('Enquire Now');
+            ->assertSee('5 nights in London')->assertSee('Daily Breakfast')->assertSee('See the Crown Jewels.')->assertSee('Enquire Now');
         $this->get('/packages')->assertOk()->assertSee('Icons of Tasmania');
     }
 

@@ -1,15 +1,17 @@
 {{-- Contact Us, laid out like goaussietours.com/contact-us: survey hero, contact information boxes left, the enquiry form
      in an orange frame right, Google Maps link, testimonials. Contact details: Admin > Site settings. --}}
-@extends('layouts.inner', ['sidebar' => false, 'contactToday' => false])
+@extends('layouts.inner', ['adventureOn' => true, 'extrasOn' => true, 'heroTitle' => 'Contact Us', 'heroAccent' => '',
+    'heroText' => 'Have questions or need help planning your trip? Our team is here to assist you every step of the way.',
+    'heroImage' => \App\Models\Media::byStem('au-head-contact')?->path])
 
 @php
     $tel = preg_replace('/[^+\d]/', '', $site['phone'] ?? '');
     $phoneShown = $site['phone_display'] ?: ($site['phone'] ?? '');
     $address = $site['address'] ?? '';
     $boxes = array_filter([
-        ($site['email'] ?? '') ? ['mail', 'Email:', $site['email'], 'mailto:'.$site['email']] : null,
-        $tel ? ['phone', 'Telephone:', $phoneShown, 'tel:'.$tel] : null,
-        $address ? ['pin', 'Location:', $address, 'https://www.google.com/maps/search/?api=1&query='.urlencode($address)] : null,
+        ($site['email'] ?? '') ? ['mail', 'Customer Support Email:', $site['email'], 'mailto:'.$site['email']] : null,
+        $tel ? ['phone', 'Phone:', $phoneShown, 'tel:'.$tel] : null,
+        $address ? ['pin', 'Head Office:', $address, 'https://www.google.com/maps/search/?api=1&query='.urlencode($address)] : null,
     ]);
 @endphp
 
@@ -17,7 +19,9 @@
     <h1 class="sr-only">{{ $page->title }}</h1>
     <div class="grid items-start gap-12 lg:grid-cols-2">
         <div>
-            <h2 class="text-center text-3xl font-extrabold text-brand-blue">Contact Information</h2>
+            <h2 class="text-3xl font-extrabold text-brand-navy">We’re Here to Help You Explore Australia</h2>
+            <p class="mt-3 text-ink-soft">Have questions about one of our packages or need assistance with bookings? Our team of travel experts is here to help you every step of the way.</p>
+            <h3 class="mt-6 text-xl font-bold text-brand-navy">Get in Touch with Us</h3>
             @if(trim(strip_tags($content)) !== '')<div class="au-prose mt-4">{!! $content !!}</div>@endif
             <ul class="mt-6 space-y-4">
                 @foreach($boxes as [$ic, $label, $value, $href])
@@ -38,9 +42,9 @@
                 </dl>
             </div>
         </div>
-        <div class="border-[6px] border-brand-orange bg-white p-5 sm:p-7">
-            <h2 class="text-center text-xl font-bold">Send us a message</h2>
-            <p class="mb-5 mt-1 text-center text-sm text-ink-soft">One of our Travel Experts will respond within 24 hours.</p>
+        <div class="border-[14px] border-brand-blue bg-white p-5 sm:p-7">
+            <h2 class="text-center text-2xl font-bold uppercase text-brand-navy">Send us a message</h2>
+            <p class="mb-5 mt-1 text-center text-sm text-ink-soft">Fill out the quick form below and one of our Travel Experts will respond within 24 hours.</p>
             <x-enquiry-form form-id="contact" form-name="contact" :extras="true" submit-label="Submit"/>
         </div>
     </div>
