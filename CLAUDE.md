@@ -72,6 +72,7 @@ Deploy: `GAT_SSH_PASSWORD=... bash scripts/deploy.sh "message"` (or the SSH key 
 - Mobile carousels: add `data-carousel="md|sm|all"` (breakpoint where it stops being a carousel, `all` = carousel at every size, used by the home package rows; `data-carousel-light` on dark backgrounds) to a snap-scroll row and `app.js` adds arrows + dots under it.
 
 ## Gotchas
+- **Home first screen**: `.au-fold` (app.css) makes hero + ticker exactly one screen high (less the phone call bar). Anything added to the hero must still fit short laptops and small phones: see the `max-height` rules there.
 - **Sharp photos**: `<x-picture sizes>` must describe the file width needed, not the box width. With `object-cover`, a box taller than the photo's shape crops the sides, so ask for more (cards 36rem, side panels 160vw; `100vw` is turned into `300vw` on phones by the component). Too small a value looks pixelated.
 - **Fonts**: Inter (variable, self-hosted via `@fontsource-variable/inter`, normal + italic) for text and headings, as on goaussietours.com. Headings are weight 700 with -0.02em tracking. The preload list is `Seo::fontPreloads()`.
 - A `position: fixed` (parallax) `x-video-bg` loads immediately unless its section has `data-video-root` (the lazy loader then watches the section). The home "Start your Scotland adventure" band uses this; without it home mobile Lighthouse fell to 63 on the Germany site (see SEO_CHECKLIST.md).

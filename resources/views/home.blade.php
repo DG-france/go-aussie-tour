@@ -15,10 +15,12 @@
 @endif
 
 @section('content')
-<section class="relative isolate overflow-hidden bg-brand-navy pb-12 pt-24 text-white lg:flex lg:min-h-[44rem] lg:items-center lg:pt-32" aria-labelledby="hero-title">
+{{-- hero + ticker fill exactly the first screen (.au-fold in app.css), whatever the monitor --}}
+<div class="au-fold">
+<section class="au-hero relative isolate flex items-center overflow-hidden bg-brand-navy pb-8 pt-24 text-white lg:pt-32" aria-labelledby="hero-title">
     @if($hero)<x-picture :path="$hero->path" priority hires sizes="100vw" class="absolute inset-0 -z-20 h-full w-full object-cover"/>@endif
     <div class="absolute inset-0 -z-10 bg-gradient-to-r from-brand-navy-dark/80 via-brand-navy-dark/45 to-brand-navy-dark/20" aria-hidden="true"></div>
-    <div class="container-x grid items-center gap-8 lg:grid-cols-2">
+    <div class="au-hero-grid container-x grid items-center gap-8 lg:grid-cols-2">
         <div class="mobile-center">
             <p class="inline-block border border-brand-gold px-3 py-1 text-sm text-brand-gold">✦ Australia's Premier Tour Operator</p>
             <h1 id="hero-title" class="mt-4 text-[2.2rem] font-bold leading-[1.1] sm:text-6xl">Experience Australia, <span class="block italic text-brand-gold">Tailored to You</span></h1>
@@ -41,6 +43,8 @@
         </div>
     </div>
 @endif
+
+</div>
 
 @include('partials.au.promises')
 

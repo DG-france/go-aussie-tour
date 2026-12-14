@@ -321,6 +321,25 @@
 @media (hover: hover) { .au-fact:hover .au-fact-icon { transform: translateY(-4px) rotate(-6deg); background: var(--color-brand-orange); color: var(--color-brand-navy); } }
 @media (prefers-reduced-motion: reduce) { .au-fact:hover .au-fact-icon { transform: none; } }
 
+/* Home first screen: photo + ticker are exactly one screen high (less the call bar on phones), so nothing of the
+   next section shows before scrolling. Short screens tighten the hero so it still fits. */
+.au-fold { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+.au-fold > .au-hero { flex: 1 0 auto; }
+.au-fold > .au-ticker { flex: none; }
+@media (max-width: 47.98rem) { .au-fold { min-height: calc(100svh - 4.25rem - env(safe-area-inset-bottom)); } }
+@media (min-width: 64rem) and (max-height: 48rem) {
+    .au-fold > .au-hero { padding-block: 5.75rem 1rem; }
+    .au-hero h1 { font-size: clamp(2.25rem, 7.4vh, 3.5rem); }
+    .au-hero h1 + p { font-size: .9rem; line-height: 1.5; margin-top: .75rem; }
+}
+@media (max-width: 47.98rem) and (max-height: 46rem) {
+    .au-fold > .au-hero { padding-block: 5rem .75rem; }
+    .au-hero-grid { gap: .75rem; }
+    .au-hero h1 { font-size: 1.65rem; margin-top: .5rem; }
+    .au-hero h1 + p, .au-hero h1 ~ * { display: none; }
+    .au-hero #quote > div { padding-block: .625rem; }
+}
+
 /* Centre a text block on phones/tablets and keep it left-aligned on desktop (two-column) layouts.
    .mobile-center: below lg (1024px); .mobile-center-md: below md (768px), for blocks that sit beside a button from md. */
 @media (max-width: 63.98rem) {
