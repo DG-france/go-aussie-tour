@@ -296,6 +296,26 @@
     .au-pay > * { flex: 0 0 100%; scroll-snap-align: center; }
 }
 
+/* "From Coast to Outback" mosaic: short (270px) and tall (500px) photos alternate down three columns */
+.au-tile::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgb(24 52 72 / 0) 62%, #183448 100%); transition: background-color .3s; }
+@media (hover: hover) { .au-tile:hover::after { background-color: rgb(24 52 72 / .68); } }
+.au-tile img { transition: transform .4s ease; }
+@media (max-width: 47.98rem) {
+    .au-mosaic { display: flex; gap: .625rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .au-mosaic::-webkit-scrollbar { display: none; }
+    .au-mosaic > * { flex: 0 0 78%; height: 17rem; scroll-snap-align: start; }
+}
+@media (min-width: 48rem) {
+    .au-mosaic { display: grid; gap: 1.25rem; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 12.5rem 9.5rem 12.5rem; }
+    .au-mosaic > :nth-child(1) { grid-area: 1 / 1; }
+    .au-mosaic > :nth-child(2) { grid-area: 2 / 1 / 4 / 2; }
+    .au-mosaic > :nth-child(3) { grid-area: 1 / 2 / 3 / 3; }
+    .au-mosaic > :nth-child(4) { grid-area: 3 / 2; }
+    .au-mosaic > :nth-child(5) { grid-area: 1 / 3; }
+    .au-mosaic > :nth-child(6) { grid-area: 2 / 3 / 4 / 4; }
+}
+@media (min-width: 64rem) { .au-mosaic { grid-template-rows: 16.875rem 13.125rem 16.875rem; } }
+
 /* Centre a text block on phones/tablets and keep it left-aligned on desktop (two-column) layouts.
    .mobile-center: below lg (1024px); .mobile-center-md: below md (768px), for blocks that sit beside a button from md. */
 @media (max-width: 63.98rem) {
