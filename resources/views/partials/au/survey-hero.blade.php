@@ -7,7 +7,7 @@
 @endphp
 @if($heroMedia)
     @push('head')
-        <link rel="preload" as="image" href="{{ $heroMedia->url(1280) }}" imagesrcset="{{ $heroMedia->srcset() }}" imagesizes="100vw" fetchpriority="high">
+        <link rel="preload" as="image" href="{{ $heroMedia->url(1280) }}" imagesrcset="{{ $heroMedia->srcset() }}" imagesizes="(max-width: 40rem) 300vw, 100vw" fetchpriority="high">
     @endpush
 @endif
 <section class="relative isolate flex overflow-hidden bg-brand-navy pb-10 pt-24 text-center text-white sm:items-center sm:pb-16 sm:pt-36 {{ $quiz ? 'sm:min-h-[40rem]' : 'sm:min-h-[28rem]' }}" aria-labelledby="hero-title">

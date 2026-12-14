@@ -10,7 +10,7 @@
 @endphp
 @if($hero)
     @push('head')
-        <link rel="preload" as="image" href="{{ $hero->url(1280) }}" imagesrcset="{{ $hero->srcset() }}" imagesizes="100vw" fetchpriority="high">
+        <link rel="preload" as="image" href="{{ $hero->url(1280) }}" imagesrcset="{{ $hero->srcset() }}" imagesizes="(max-width: 40rem) 300vw, 100vw" fetchpriority="high">
     @endpush
 @endif
 
@@ -47,7 +47,7 @@
 <section class="bg-brand-mist py-16" aria-labelledby="crafted" data-reveal="up">
     <div class="container-x grid items-center gap-10 lg:grid-cols-2">
         <div class="aspect-[4/5] overflow-hidden bg-brand-sky">
-            @if($p = $media('au-about'))<x-picture :path="$p->path" sizes="(min-width: 1024px) 40rem, 92vw" class="h-full w-full object-cover"/>@endif
+            @if($p = $media('au-about'))<x-picture :path="$p->path" sizes="(min-width: 1024px) 90rem, 210vw" class="h-full w-full object-cover"/>@endif
         </div>
         <div class="mobile-center">
             <p class="au-eyebrow">Why Go Aussie Tours</p>
@@ -89,7 +89,7 @@
                     $photo = ($stem ? $media($stem)?->path : null) ?: $type->image;
                 @endphp
                 <li class="au-lift au-zoom relative isolate flex min-h-[27rem] flex-col justify-end overflow-hidden bg-brand-navy p-6 text-white shadow-card">
-                    @if($photo)<x-picture :path="$photo" alt="" sizes="(min-width: 1024px) 28rem, 92vw" class="absolute inset-0 -z-20 h-full w-full object-cover"/>@endif
+                    @if($photo)<x-picture :path="$photo" alt="" sizes="(min-width: 1024px) 50rem, 170vw" class="absolute inset-0 -z-20 h-full w-full object-cover"/>@endif
                     <div class="absolute inset-0 -z-10 bg-gradient-to-t from-brand-navy-dark via-brand-navy-dark/60 to-transparent" aria-hidden="true"></div>
                     <span class="absolute left-4 top-4 bg-brand-blue px-2.5 py-1 text-[0.65rem] font-black uppercase">{{ $type->name }}</span>
                     <h3 class="text-xl font-bold">{{ $cardTitle }}</h3>

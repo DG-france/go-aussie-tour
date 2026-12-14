@@ -9,7 +9,7 @@
 @endphp
 <article {{ $attributes->merge(['class' => 'au-lift au-zoom flex h-full flex-col bg-[#f5f5f5] shadow-[0_6px_18px_-8px_rgb(0_0_0/0.35)]']) }}>
     <a href="{{ $p->url() }}" class="relative block aspect-[4/3] overflow-hidden bg-brand-navy-soft" tabindex="-1" aria-hidden="true">
-        @if($cover)<x-picture :path="$cover" sizes="(min-width: 1024px) 24rem, 85vw" class="h-full w-full object-cover"/>@endif
+        @if($cover)<x-picture :path="$cover" sizes="(min-width: 1024px) 36rem, 140vw" class="h-full w-full object-cover"/>@endif
         @if($p->booked_month)<span class="absolute inset-x-0 bottom-0 bg-brand-navy/90 px-3 py-2 text-center text-[0.68rem] font-black uppercase tracking-wide text-white"><span class="text-brand-gold">&#9679;</span> {{ $p->booked_month }} People Booked This Month</span>@endif
         @if($p->is_sample)<span class="absolute left-3 top-3 bg-brand-gold px-2.5 py-1 text-xs font-black text-brand-navy">SAMPLE</span>@endif
     </a>

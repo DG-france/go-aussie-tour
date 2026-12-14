@@ -9,7 +9,7 @@
     <div class="container-x">
         <div class="{{ $photo ? 'grid items-center gap-10 lg:grid-cols-2' : '' }}">
             @if($photo)
-                <div class="overflow-hidden bg-brand-sky {{ $n % 2 ? 'lg:order-2' : '' }}"><x-picture :path="$photo->path" sizes="(min-width: 1024px) 40rem, 92vw" class="aspect-[4/3] w-full object-cover"/></div>
+                <div class="overflow-hidden bg-brand-sky {{ $n % 2 ? 'lg:order-2' : '' }}"><x-picture :path="$photo->path" sizes="(min-width: 1024px) 52rem, 130vw" class="aspect-[4/3] w-full object-cover"/></div>
             @endif
             <div class="mobile-center {{ $wide ? 'mx-auto max-w-3xl text-center' : '' }}">
                 @if(! empty($s['eyebrow']))<p class="au-eyebrow {{ $wide ? 'justify-center' : '' }}">{{ $s['eyebrow'] }}</p>@endif
@@ -27,7 +27,7 @@
             <ul class="mt-10 grid gap-5 sm:grid-cols-2 {{ count($items) % 3 === 0 ? 'lg:grid-cols-3' : 'lg:grid-cols-4' }}">
                 @foreach($items as $item)
                     <li class="flex flex-col border border-gray-200 bg-white shadow-card">
-                        @if($pic = \App\Models\Media::forPath($item['image'] ?? null))<x-picture :path="$pic->path" sizes="(min-width: 1024px) 24rem, 92vw" class="aspect-[3/2] w-full object-cover"/>@endif
+                        @if($pic = \App\Models\Media::forPath($item['image'] ?? null))<x-picture :path="$pic->path" sizes="(min-width: 1024px) 36rem, 130vw" class="aspect-[3/2] w-full object-cover"/>@endif
                         <div class="flex-1 p-6">
                             <h3 class="text-lg font-bold text-brand-navy">{{ $item['title'] }}</h3>
                             @if(! empty($item['text']))<p class="mt-2 text-sm leading-relaxed text-ink-soft">{{ $item['text'] }}</p>@endif

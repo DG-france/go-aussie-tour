@@ -8,7 +8,7 @@
             @foreach([['au-place-reef', 'The Great Barrier Reef'], ['au-place-uluru', 'Uluru & The Red Centre'], ['au-place-blue-mountains', 'The Blue Mountains'],
                 ['au-place-whitsundays', 'The Whitsunday Islands'], ['au-place-sydney', 'Sydney Harbour'], ['au-place-ocean-road', 'The Great Ocean Road']] as [$stem, $name])
                 <li class="relative aspect-[3/2] overflow-hidden bg-brand-navy-soft">
-                    @if($p = \App\Models\Media::byStem($stem))<x-picture :path="$p->path" sizes="(min-width: 1024px) 28rem, (min-width: 640px) 48vw, 92vw" class="absolute inset-0 h-full w-full object-cover transition duration-700 hover:scale-105"/>@endif
+                    @if($p = \App\Models\Media::byStem($stem))<x-picture :path="$p->path" sizes="(min-width: 1024px) 34rem, (min-width: 640px) 60vw, 110vw" class="absolute inset-0 h-full w-full object-cover transition duration-700 hover:scale-105"/>@endif
                     <span class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-navy-dark/90 to-transparent px-4 pb-4 pt-10 font-display text-lg font-bold">{{ $name }}</span>
                 </li>
             @endforeach

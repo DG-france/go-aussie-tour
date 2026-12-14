@@ -20,7 +20,7 @@
                 <li>
                     <a href="{{ route('destinations.show', $d->slug) }}" class="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-brand-sky transition duration-300 hover:-translate-y-1 hover:shadow-xl">
                         <span class="relative block aspect-[4/3] overflow-hidden bg-brand-sky">
-                            @if($d->image)<x-picture :path="$d->image" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" class="h-full w-full object-cover transition duration-700 group-hover:scale-105"/>@endif
+                            @if($d->image)<x-picture :path="$d->image" sizes="(min-width: 1024px) 42vw, (min-width: 640px) 70vw, 140vw" class="h-full w-full object-cover transition duration-700 group-hover:scale-105"/>@endif
                         </span>
                         <span class="flex flex-1 flex-col p-6">
                             <span class="text-xs font-extrabold uppercase tracking-[0.18em] text-brand-red-dark">{{ $d->packages_count }} {{ Str::plural('tour', $d->packages_count) }}</span>

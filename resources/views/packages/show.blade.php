@@ -17,7 +17,7 @@
 @endphp
 @if($cover)
     @push('head')
-        <link rel="preload" as="image" href="{{ $cover->url(1280) }}" imagesrcset="{{ $cover->srcset() }}" imagesizes="100vw" fetchpriority="high">
+        <link rel="preload" as="image" href="{{ $cover->url(1280) }}" imagesrcset="{{ $cover->srcset() }}" imagesizes="(max-width: 40rem) 300vw, 100vw" fetchpriority="high">
     @endpush
 @endif
 
@@ -77,7 +77,7 @@
                                             <h3 class="mt-1 text-lg font-bold uppercase text-brand-navy">{{ preg_replace('/^day\s*\d+\s*[:–-]\s*/iu', '', $day['title'] ?? '') }}</h3>
                                             <div class="mt-2 space-y-2 text-sm leading-relaxed">@foreach(preg_split('/\R+/', trim((string) ($day['body'] ?? ''))) as $para)@if($para !== '')<p>{{ $para }}</p>@endif @endforeach</div>
                                         </div>
-                                        @if(! empty($day['images'][0]))<x-picture :path="$day['images'][0]" sizes="(min-width: 1024px) 26rem, 90vw" class="aspect-[4/3] w-full object-cover"/>@endif
+                                        @if(! empty($day['images'][0]))<x-picture :path="$day['images'][0]" sizes="(min-width: 1152px) 33rem, (min-width: 768px) 45vw, 92vw" class="aspect-video w-full object-cover"/>@endif
                                     </div>
                                 </li>
                             @endforeach
@@ -91,7 +91,7 @@
                         <ul class="mt-6 grid gap-5 sm:grid-cols-2">
                             @foreach($highlights as $h)
                                 <li class="border border-gray-200 bg-white shadow-card">
-                                    @if($h['image'])<x-picture :path="$h['image']" sizes="(min-width: 1024px) 22rem, 90vw" class="aspect-[3/2] w-full object-cover"/>@endif
+                                    @if($h['image'])<x-picture :path="$h['image']" sizes="(min-width: 768px) 40rem, 110vw" class="aspect-[3/2] w-full object-cover"/>@endif
                                     <div class="p-4"><h3 class="text-base font-bold text-brand-navy">{{ $h['title'] }}</h3>@if($h['text'])<p class="mt-2 text-sm text-ink-soft">{{ $h['text'] }}</p>@endif</div>
                                 </li>
                             @endforeach
@@ -111,7 +111,7 @@
                 @if($package->map_image)
                     <section id="panel-map" role="tabpanel" aria-labelledby="tab-map" x-show="tab === 'map'" x-cloak class="pt-8">
                         <h2 class="text-2xl font-bold text-brand-navy">Route Map</h2>
-                        <x-picture :path="$package->map_image" :alt="'Route map: '.$package->title" sizes="(min-width: 768px) 40rem, 92vw" class="mx-auto mt-4 w-full max-w-2xl"/>
+                        <x-picture :path="$package->map_image" :alt="'Route map: '.$package->title" sizes="(min-width: 768px) 42rem, 92vw" class="mx-auto mt-4 w-full max-w-2xl"/>
                     </section>
                 @endif
 

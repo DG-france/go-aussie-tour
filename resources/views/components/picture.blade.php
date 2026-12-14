@@ -1,5 +1,9 @@
 @props(['path' => null, 'alt' => null, 'sizes' => '100vw', 'priority' => false, 'class' => '', 'hires' => false])
-@php $m = \App\Models\Media::forPath($path); @endphp
+@php
+    $m = \App\Models\Media::forPath($path);
+    // a full-width photo is cropped to a tall box on phones, so it needs a file far wider than the screen
+    if ($sizes === '100vw') { $sizes = '(max-width: 40rem) 300vw, 100vw'; }
+@endphp
 @if($m)
     {{-- default src is 1920px (hires: 2560px); browsers pick from srcset up to 3840px --}}
     <img src="{{ $m->url($hires ? max(array_filter($m->widths, fn ($w) => $w <= 2560) ?: [max($m->widths)]) : max(array_filter($m->widths, fn ($w) => $w <= 1920) ?: [min($m->widths)])) }}" srcset="{{ $m->srcset() }}" sizes="{{ $sizes }}"

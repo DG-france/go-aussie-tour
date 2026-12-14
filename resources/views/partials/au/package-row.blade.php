@@ -11,7 +11,7 @@
 @if($list->isNotEmpty())
     <section class="au-deck-row grid grid-cols-1 {{ $flip ? 'au-dotted bg-white lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]' : 'bg-brand-sky-light lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]' }}" aria-labelledby="row-{{ $type }}" data-reveal="up">
         <div class="relative isolate flex min-h-64 items-center justify-center overflow-hidden bg-brand-navy p-8 text-center text-white {{ $flip ? 'lg:order-2' : '' }}">
-            @if($p = \App\Models\Media::byStem($panel))<x-picture :path="$p->path" alt="" sizes="(min-width: 1024px) 60vw, 100vw" class="absolute inset-0 -z-20 h-full w-full object-cover {{ $flip ? 'object-left' : '' }}"/>@endif
+            @if($p = \App\Models\Media::byStem($panel))<x-picture :path="$p->path" alt="" sizes="(min-width: 1024px) 160vw, 200vw" class="absolute inset-0 -z-20 h-full w-full object-cover {{ $flip ? 'object-left' : '' }}"/>@endif
             <div class="absolute inset-0 -z-10 bg-black/50" aria-hidden="true"></div>
             <div>
                 @if($icon)<img src="{{ asset("images/site/{$icon}.png") }}" alt="" loading="lazy" class="mx-auto mb-5 h-[4.5rem] w-auto">@endif
