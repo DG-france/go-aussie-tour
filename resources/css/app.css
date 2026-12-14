@@ -273,6 +273,29 @@
     .au-deck article .btn { padding-inline: .8rem; }
 }
 
+/* Partner band: faint dot pattern, logos drifting edge to edge, rule under the strip */
+.au-partners { background-image: radial-gradient(rgb(255 255 255 / .05) 1px, transparent 1px); background-size: 20px 20px; }
+.au-logos { overflow: hidden; margin-inline: 0; }
+.au-logos-track { display: flex; width: max-content; animation: au-marquee 36s linear infinite; }
+.au-logos:hover .au-logos-track { animation-play-state: paused; }
+.au-logo { display: flex; justify-content: center; align-items: center; width: 100vw; height: 4.5rem; border-right: 1px solid rgb(255 255 255 / .08); }
+.au-logo img { width: 13.3rem; max-width: calc(100% - 2rem); height: auto; max-height: 4.5rem; object-fit: contain; }
+@media (min-width: 40rem) { .au-logo { width: 33.333vw; } }
+@media (min-width: 64rem) { .au-logo { width: 16.667vw; } .au-logo img { max-width: calc(100% - 3rem); } }
+.au-logos + div > p { position: relative; padding-top: 0; }
+.au-logos + div::before { content: ''; display: block; margin-top: 1.875rem; border-top: 1px solid rgb(255 255 255 / .08); }
+@media (prefers-reduced-motion: reduce) {
+    .au-logos { overflow-x: auto; }
+    .au-logos-track { animation: none; }
+    .au-logos-track > [aria-hidden="true"] { display: none; }
+}
+/* payment cards: one at a time, swiped, on phones */
+@media (max-width: 39.98rem) {
+    .au-pay { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-block: .5rem; }
+    .au-pay::-webkit-scrollbar { display: none; }
+    .au-pay > * { flex: 0 0 100%; scroll-snap-align: center; }
+}
+
 /* Centre a text block on phones/tablets and keep it left-aligned on desktop (two-column) layouts.
    .mobile-center: below lg (1024px); .mobile-center-md: below md (768px), for blocks that sit beside a button from md. */
 @media (max-width: 63.98rem) {
