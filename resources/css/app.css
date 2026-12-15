@@ -259,7 +259,6 @@
 }
 @media (prefers-reduced-motion: reduce) { .au-lift:hover, .au-box:hover, .au-zoom:hover img { transform: none; } }
 .au-ticker .marquee-track { animation-duration: 40s; }
-.au-reviews > * { flex-basis: min(24rem, 85%); }
 
 /* Home package rows (partials/au/package-row): three cards in view plus a peek of the next one at the screen edge */
 .au-dotted { background-image: radial-gradient(#dfe3e6 1px, transparent 1.2px); background-size: 22px 22px; }
@@ -339,6 +338,17 @@
     .au-hero h1 + p, .au-hero h1 ~ * { display: none; }
     .au-hero #quote > div { padding-block: .625rem; }
 }
+
+/* Review slider: faint dot pattern, three cards, round arrows outside the cards on desktop */
+.au-dots { background-image: radial-gradient(rgb(0 48 73 / .1) 1px, transparent 1px); background-size: 20px 20px; }
+.au-reviews { display: flex; gap: 1.5625rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-block: .5rem; }
+.au-reviews::-webkit-scrollbar { display: none; }
+.au-reviews > * { flex: 0 0 100%; scroll-snap-align: start; }
+@media (min-width: 40rem) { .au-reviews > * { flex-basis: calc((100% - 1.5625rem) / 2); } }
+@media (min-width: 64rem) { .au-reviews > * { flex-basis: calc((100% - 3.125rem) / 3); } }
+.au-rail-btn { position: absolute; top: 50%; z-index: 2; display: none; width: 2.75rem; height: 2.75rem; transform: translateY(-50%); place-items: center; border-radius: 9999px; background: #183448; color: #fff; transition: background-color .2s, color .2s; }
+.au-rail-btn:hover { background: var(--color-brand-orange); color: var(--color-brand-navy); }
+@media (min-width: 40rem) { .au-rail-btn { display: grid; } }
 
 /* Centre a text block on phones/tablets and keep it left-aligned on desktop (two-column) layouts.
    .mobile-center: below lg (1024px); .mobile-center-md: below md (768px), for blocks that sit beside a button from md. */

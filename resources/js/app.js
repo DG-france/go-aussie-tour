@@ -342,6 +342,20 @@ function initDecks() {
 }
 document.addEventListener('DOMContentLoaded', initDecks);
 
+/** Arrow buttons beside a review row ([data-rail-step]): one card per click, back to the start after the last. */
+document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-rail-step]');
+    if (!b) return;
+    const track = b.closest('.au-rail')?.querySelector('.au-reviews');
+    if (!track || track.children.length < 2) return;
+    const dir = Number(b.dataset.railStep), step = track.children[1].offsetLeft - track.children[0].offsetLeft;
+    const max = track.scrollWidth - track.clientWidth;
+    let to = track.scrollLeft + dir * step;
+    if (dir > 0 && track.scrollLeft >= max - 4) to = 0;
+    if (dir < 0 && track.scrollLeft <= 4) to = max;
+    track.scrollTo({ left: to, behavior: 'smooth' });
+});
+
 /** Mouse drag-to-scroll for [data-drag-scroll] rows (touch already scrolls natively). */
 function initDragScroll() {
     document.querySelectorAll('[data-drag-scroll]').forEach((el) => {

@@ -50,7 +50,7 @@ class PageController extends Controller
     public function testimonials()
     {
         return view('pages.testimonials', [
-            'testimonials' => Testimonial::active()->get(),
+            'testimonials' => Testimonial::forPage(),   // the general reviews, as on the source (themed pages show their own)
             'seo' => Seo::make('Traveler Testimonials', 'What travelers say about planning their Australian adventure with us.', [
                 'canonical' => route('testimonials'),
                 'breadcrumbs' => [['name' => 'Home', 'url' => url('/')], ['name' => 'Testimonials', 'url' => route('testimonials')]],
